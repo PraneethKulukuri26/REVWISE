@@ -4,6 +4,7 @@ import pytest
 from sqlalchemy import Engine, delete, func, select
 from sqlalchemy.orm import Session
 
+from packages.agent.provider import ModelProblem
 from packages.contracts.enums import BenchmarkState, Role
 from packages.contracts.evaluation import GoldSet
 from packages.domain import models as m
@@ -41,6 +42,35 @@ def test_a_run_is_stored_repeatable_and_can_be_continued(engine: Engine, storage
     assert a["versions"] == b["versions"] and a["versions"]["gold_set_reviewed"] is False
     with Session(engine) as session:
         assert session.scalar(select(func.count()).where(m.ReviewCase.tenant_id == TENANT)) == 0
+
+
+def test_a_model_that_cannot_be_reached_has_not_answered_wrongly(engine: Engine, storage):
+    """As when the weekly limit of a plan is used up in the middle of a run."""
+    asked = []
+
+    class Limited:
+        name = "limited"
+
+        async def next_turn(self, *_):
+            asked.append(1)
+            raise ModelProblem("MODEL_UNAVAILABLE", "limit reached")
+
+    def state():
+        with Session(engine) as session:
+            run = session.get_one(m.BenchmarkRun, ("tn_hydraflow", id))
+            stored = select(func.count()).select_from(m.BenchmarkResult).where(m.BenchmarkResult.run_id == id)
+            return run.state, session.scalar(stored), run.metrics, run.error_message
+
+    with Session(engine) as session, session.begin():
+        id = queue_run(session, "tn_hydraflow", "rules", FakeEmbedder(), gold_set="holdout").id
+    arguments = (engine, storage, FakeEmbedder(), "tn_hydraflow", id, 1)
+    run_benchmark(*arguments, provider_for=lambda *_: Limited())
+    found = state()
+    assert found[:3] == ("FAILED", 0, None) and "20 questions are still open" in found[3]
+    assert len(asked) == 3  # it does not keep asking
+    run_benchmark(*arguments)  # later, when the model can be reached again
+    found = state()
+    assert found[:2] == ("COMPLETED", 20) and found[2]["passed"][1] == 20 and found[3] is None
 
 
 def test_a_changed_setup_is_refused(engine: Engine, storage):

@@ -193,7 +193,7 @@ class _Run:
             async with asyncio.timeout(self.limits.model_seconds):
                 reply = await self.provider.next_turn(SYSTEM, tuple(turns), tools)
         except TimeoutError as error:
-            raise ModelProblem("MODEL_UNAVAILABLE", "The language model did not answer in time.") from error
+            raise ModelProblem("TIMED_OUT", "The language model did not answer in time.") from error
         self.outcome.model_id = reply.model_id
         self.outcome.usage += reply.usage
         return reply

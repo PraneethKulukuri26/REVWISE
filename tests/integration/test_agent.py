@@ -466,7 +466,7 @@ def test_a_model_that_only_talks_gets_the_rules_answer(ask):
 
 @pytest.mark.parametrize(
     ("failure", "code"),
-    [(ModelProblem("MODEL_BUSY", "Busy."), "MODEL_BUSY"), (TimeoutError(), "MODEL_UNAVAILABLE")],
+    [(ModelProblem("MODEL_BUSY", "Busy."), "MODEL_BUSY"), (TimeoutError(), "TIMED_OUT")],
 )
 def test_a_failing_model_gives_no_answer_but_keeps_the_trace(ask, failure, code):
     outcome, trace = ask(ScriptedModel([SEAL], failure))

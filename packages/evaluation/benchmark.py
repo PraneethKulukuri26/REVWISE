@@ -52,6 +52,11 @@ LIMITS = {"ollama": Limits(model_seconds=600, total_seconds=1800)}
 WORKERS = {"rules": 4, "ollama": 1, "anthropic": 5, "gemini": 2, "claude-agent-sdk": 3, "claude-code": 5}
 
 
+# The model never got to answer. Everything else, such as taking too long, counts as a missing answer.
+NO_FAULT_OF_THE_ANSWER = ("MODEL_UNAVAILABLE", "MODEL_BUSY", "MODEL_NOT_CONFIGURED")
+GIVE_UP_AFTER = 3
+
+
 def versions(embedder: Embedder | None, gold_set: str = "development") -> dict[str, Any]:
     """Everything that must stay the same for two runs to be comparable."""
     gold = load_gold_set(GOLD_SETS[gold_set])
@@ -114,7 +119,11 @@ def run_benchmark(
     workers: int | None = None,
     provider_for: Any = None,
 ) -> None:
-    """Answer the cases that have no result yet, so that an interrupted run can be continued."""
+    """Answer the cases that have no result yet, so that an interrupted run can be continued.
+
+    A model that cannot be reached, for example because a plan's limit is used up, has not given a wrong
+    answer. Such cases stay open, and after a few of them the run stops instead of asking on.
+    """
     with tenant_session(engine, tenant_id) as session:
         run = session.get_one(m.BenchmarkRun, (tenant_id, run_id))
         gold_set = run.versions["purpose"]
@@ -132,8 +141,16 @@ def run_benchmark(
     make = provider_for or (lambda case, context: provider_named(provider_name, case.question, context))
     limits = LIMITS.get(provider_name, Limits())
 
+    unreachable: list[str] = []
+
     def answer(case: GoldCase) -> None:
+        if len(unreachable) >= GIVE_UP_AFTER:
+            return
         result = _answer(engine, embedder, case, make, limits, places)
+        if (error := result["grades"]["error"]) in NO_FAULT_OF_THE_ANSWER:
+            unreachable.append(case.id)
+            log.info("%s was not answered: %s", case.id, error)
+            return
         with tenant_session(engine, tenant_id) as session:
             session.add(
                 m.BenchmarkResult(tenant_id=tenant_id, id=f"br_{uuid4().hex}", run_id=run_id, **result)
@@ -146,6 +163,12 @@ def run_benchmark(
     with tenant_session(engine, tenant_id) as session:
         run = session.get_one(m.BenchmarkRun, (tenant_id, run_id))
         results = session.scalars(select(m.BenchmarkResult).where(m.BenchmarkResult.run_id == run_id)).all()
+        if unreachable:
+            open_cases = len(load_gold_set(GOLD_SETS[gold_set]).cases) - len(results)
+            run.state, run.finished_at = BenchmarkState.FAILED, datetime.now(UTC)
+            run.error_message = f"The model could not be reached. {open_cases} questions are still open."
+            return
+        run.error_message = None
         run.metrics = summarise(results, provider_name) | {"model_settings": settings_of(provider_name)}
         run.state = BenchmarkState.COMPLETED
         run.finished_at = datetime.now(UTC)

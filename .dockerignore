@@ -1,0 +1,13 @@
+# Only what the image needs. Secrets and local data must never get into it.
+*
+!alembic.ini
+!apps
+!fixtures
+!migrations
+!packages
+!pyproject.toml
+!uv.lock
+**/__pycache__
+**/node_modules
+**/dist
+**/.env*

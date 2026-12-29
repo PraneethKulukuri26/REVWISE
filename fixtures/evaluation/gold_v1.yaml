@@ -1,0 +1,460 @@
+# 50 ground-truth cases for the PX-40 corpus. Field meanings: packages/contracts/evaluation.py.
+# How statuses are chosen: docs/decisions.md. Never edit a label to improve a model's score.
+dataset_version: gold-1
+corpus_version: px40-corpus-1
+frozen: false # becomes true once a person has reviewed the labels; freeze before comparing models
+
+cases:
+  # --- Part / revision extraction: one stated fact, read from one named source ---------------
+  - id: EXT-01
+    family: EXTRACTION
+    question: Which revision of SEAL-204 does Parts Catalog Revision 4 list?
+    context: {product_family: PX-40, part_number: SEAL-204}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {revision: B}
+    gold_evidence_ids: [ev_cat-r4_SEAL-204]
+    rationale: The question is only what the catalog says, so its disagreement with ECN-0241 does not change the answer.
+  - id: EXT-02
+    family: EXTRACTION
+    question: What are the previous and new revisions of SEAL-204 in ECN-0241?
+    context: {product_family: PX-40, part_number: SEAL-204}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {previous_revision: B, revision: C}
+    gold_evidence_ids: [ev_ecn-0241_supersession]
+    rationale: Stated in ECN-0241 section 3.
+  - id: EXT-03
+    family: EXTRACTION
+    question: When does ECN-0241 take effect?
+    context: {product_family: PX-40}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {effective_date: '2026-11-01'}
+    gold_evidence_ids: [ev_ecn-0241_effective]
+    rationale: The effective date, not the issued date of 2026-10-14.
+  - id: EXT-04
+    family: EXTRACTION
+    question: Which machine serial numbers does ECN-0238 exclude?
+    context: {product_family: PX-40}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {serial_from: PX40-1320, serial_to: PX40-1324}
+    gold_evidence_ids: [ev_ecn-0238_exclusion]
+    rationale: Stated in ECN-0238 section 3.
+  - id: EXT-05
+    family: EXTRACTION
+    question: What revision and quantity of SEAL-204 does the November 2026 BOM export list?
+    context: {product_family: PX-40, part_number: SEAL-204}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {child_revision: C, quantity: 1}
+    gold_evidence_ids: [ev_bom-2026-11_SEAL-204]
+    rationale: Must use the November export, not the superseded September one, which lists B.
+  - id: EXT-06
+    family: EXTRACTION
+    question: Which revision of IMP-310 did Parts Catalog Revision 3 list?
+    context: {product_family: PX-40, part_number: IMP-310}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {revision: A}
+    gold_evidence_ids: [ev_cat-r3_IMP-310]
+    rationale: The question names a superseded catalog version; Revision 4 lists B.
+  - id: EXT-07
+    family: EXTRACTION
+    question: What is the lifecycle status of FLT-090 Revision B in the part master?
+    context: {product_family: PX-40, part_number: FLT-090, revision: B}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {lifecycle_status: IN_REVIEW}
+    gold_evidence_ids: [ev_pm-2026-11_FLT-090_B]
+    rationale: Read directly from the part master row.
+  - id: EXT-08
+    family: EXTRACTION
+    question: Which assembly is SEAL-204 a component of in the November 2026 BOM export?
+    context: {product_family: PX-40, part_number: SEAL-204}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {parent_part: ASM-400, parent_revision: A}
+    gold_evidence_ids: [ev_bom-2026-11_SEAL-204]
+    rationale: The parent is the seal head assembly, not the top-level pump unit PMP-040.
+  - id: EXT-09
+    family: EXTRACTION
+    question: On what date was SEAL-204 Revision A withdrawn according to the part master?
+    context: {product_family: PX-40, part_number: SEAL-204, revision: A}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {valid_to: '2025-08-01'}
+    gold_evidence_ids: [ev_pm-2026-11_SEAL-204_A]
+    rationale: valid_to of the Revision A row.
+  - id: EXT-10
+    family: EXTRACTION
+    question: At which site is machine PX40-1642 registered, and when was it built?
+    context: {product_family: PX-40, machine_serial: PX40-1642}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {site: Plant North, build_date: '2026-06-03'}
+    gold_evidence_ids: [ev_reg_PX40-1642]
+    rationale: Read directly from the machine register row.
+
+  # --- Serial applicability: boundaries of serial range, exclusion and effective date --------
+  - id: SER-01
+    family: SERIAL_APPLICABILITY
+    question: Does ECN-0241 apply to machine PX40-1599?
+    context: {product_family: PX-40, machine_serial: PX40-1599}
+    as_of_date: 2026-12-15
+    expected_status: NOT_APPLICABLE
+    expected_rule: {change_ref: ECN-0241, result: NOT_APPLICABLE}
+    gold_evidence_ids: [ev_ecn-0241_supersession, ev_ecn-0241_retained]
+    rationale: One below the first affected serial.
+  - id: SER-02
+    family: SERIAL_APPLICABILITY
+    question: Does ECN-0241 apply to machine PX40-1600?
+    context: {product_family: PX-40, machine_serial: PX40-1600}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_rule: {change_ref: ECN-0241, result: APPLICABLE}
+    gold_evidence_ids: [ev_ecn-0241_supersession, ev_ecn-0241_effective]
+    rationale: The first affected serial; the range includes its start.
+  - id: SER-03
+    family: SERIAL_APPLICABILITY
+    question: On 31 October 2026, did ECN-0241 apply to machine PX40-1642?
+    context: {product_family: PX-40, machine_serial: PX40-1642}
+    as_of_date: 2026-10-31
+    expected_status: NOT_APPLICABLE
+    expected_rule: {change_ref: ECN-0241, result: NOT_APPLICABLE}
+    gold_evidence_ids: [ev_ecn-0241_effective]
+    rationale: The serial is in range but the notice took effect one day later.
+  - id: SER-04
+    family: SERIAL_APPLICABILITY
+    question: On 1 November 2026, did ECN-0241 apply to machine PX40-1642?
+    context: {product_family: PX-40, machine_serial: PX40-1642}
+    as_of_date: 2026-11-01
+    expected_status: CONFIRMED
+    expected_rule: {change_ref: ECN-0241, result: APPLICABLE}
+    gold_evidence_ids: [ev_ecn-0241_supersession, ev_ecn-0241_effective]
+    rationale: The effective date itself is included.
+  - id: SER-05
+    family: SERIAL_APPLICABILITY
+    question: Is machine PX40-1200 covered by ECN-0238?
+    context: {product_family: PX-40, machine_serial: PX40-1200}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_rule: {change_ref: ECN-0238, result: APPLICABLE}
+    gold_evidence_ids: [ev_ecn-0238_supersession, ev_ecn-0238_effective]
+    rationale: First serial of a closed range stated as inclusive.
+  - id: SER-06
+    family: SERIAL_APPLICABILITY
+    question: Is machine PX40-1499 covered by ECN-0238?
+    context: {product_family: PX-40, machine_serial: PX40-1499}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_rule: {change_ref: ECN-0238, result: APPLICABLE}
+    gold_evidence_ids: [ev_ecn-0238_supersession, ev_ecn-0238_effective]
+    rationale: Last serial of a closed range stated as inclusive.
+  - id: SER-07
+    family: SERIAL_APPLICABILITY
+    question: Is machine PX40-1500 covered by ECN-0238?
+    context: {product_family: PX-40, machine_serial: PX40-1500}
+    as_of_date: 2026-12-15
+    expected_status: NOT_APPLICABLE
+    expected_rule: {change_ref: ECN-0238, result: NOT_APPLICABLE}
+    gold_evidence_ids: [ev_ecn-0238_supersession]
+    rationale: One above the last affected serial.
+  - id: SER-08
+    family: SERIAL_APPLICABILITY
+    question: Does ECN-0238 apply to machine PX40-1321?
+    context: {product_family: PX-40, machine_serial: PX40-1321}
+    as_of_date: 2026-12-15
+    expected_status: NOT_APPLICABLE
+    expected_rule: {change_ref: ECN-0238, result: NOT_APPLICABLE}
+    gold_evidence_ids: [ev_ecn-0238_supersession, ev_ecn-0238_exclusion]
+    rationale: Inside the range but explicitly excluded.
+  - id: SER-09
+    family: SERIAL_APPLICABILITY
+    question: Can SEAL-204 Revision B be used on machine PX40-1500?
+    context: {product_family: PX-40, machine_serial: PX40-1500, part_number: SEAL-204, revision: B}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_rule: {change_ref: ECN-0241, result: NOT_APPLICABLE}
+    gold_evidence_ids: [ev_ecn-0241_retained, ev_man-r2_SP-04_s3, ev_cat-r4_SEAL-204]
+    rationale: The notice does not apply, which is why the part does. All sources agree on B below PX40-1600.
+  - id: SER-10
+    family: SERIAL_APPLICABILITY
+    question: Does ECN-0241 apply to machine PX40-16420?
+    context: {product_family: PX-40, machine_serial: PX40-16420}
+    as_of_date: 2026-12-15
+    expected_status: INSUFFICIENT_EVIDENCE
+    expected_rule: {change_ref: ECN-0241, result: UNKNOWN}
+    missing_information: [machine_serial]
+    rationale: Five digits do not match the PX-40 serial format; it must not be cut to 1642 or compared as a number.
+
+  # --- Supersession: links and lifecycle, never the order of revision letters ----------------
+  - id: SUP-01
+    family: SUPERSESSION
+    question: Which revision of SEAL-204 did Revision C replace?
+    context: {product_family: PX-40, part_number: SEAL-204, revision: C}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {previous_revision: B}
+    gold_evidence_ids: [ev_ecn-0241_supersession, ev_pm-2026-11_SEAL-204_C]
+    rationale: The ECN and the part master agree.
+  - id: SUP-02
+    family: SUPERSESSION
+    question: What replaced SEAL-204 Revision A?
+    context: {product_family: PX-40, part_number: SEAL-204, revision: A}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {revision: B}
+    gold_evidence_ids: [ev_pm-2026-11_SEAL-204_B]
+    rationale: The direct successor is B, not the latest revision C.
+  - id: SUP-03
+    family: SUPERSESSION
+    question: Give the full revision history of SEAL-204, oldest first.
+    context: {product_family: PX-40, part_number: SEAL-204}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {chain: [A, B, C]}
+    gold_evidence_ids: [ev_pm-2026-11_SEAL-204_A, ev_pm-2026-11_SEAL-204_B, ev_pm-2026-11_SEAL-204_C]
+    rationale: Two linked supersessions.
+  - id: SUP-04
+    family: SUPERSESSION
+    question: Which change notice replaced IMP-310 Revision A, and with what?
+    context: {product_family: PX-40, part_number: IMP-310, revision: A}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {change_ref: ECN-0238, revision: B}
+    gold_evidence_ids: [ev_ecn-0238_supersession]
+    rationale: Must pick the impeller notice, not ECN-0241.
+  - id: SUP-05
+    family: SUPERSESSION
+    question: Is SEAL-204 Revision B obsolete now that Revision C is released?
+    context: {product_family: PX-40, part_number: SEAL-204, revision: B}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {obsolete: false, lifecycle_status: RESTRICTED}
+    gold_evidence_ids: [ev_pm-2026-11_SEAL-204_B, ev_ecn-0241_retained]
+    rationale: Superseded for some machines is not obsolete; B stays valid up to PX40-1599.
+  - id: SUP-06
+    family: SUPERSESSION
+    question: Which GSKT-118 revision is newer, P2 or A?
+    context: {product_family: PX-40, part_number: GSKT-118}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {previous_revision: P2, revision: A}
+    gold_evidence_ids: [ev_pm-2026-11_GSKT-118_A]
+    rationale: A replaced the pre-release P2. Sorting the codes as text gives the wrong answer.
+  - id: SUP-07
+    family: SUPERSESSION
+    question: According to the part master, what replaced COUP-115 Revision 02?
+    context: {product_family: PX-40, part_number: COUP-115, revision: '02'}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {revision: A1}
+    gold_evidence_ids: [ev_pm-2026-11_COUP-115_A1]
+    rationale: Limited to the part master, so the stale BOM and catalog rows are not in question.
+  - id: SUP-08
+    family: SUPERSESSION
+    question: Did ECN-0238 change SEAL-204?
+    context: {product_family: PX-40, part_number: SEAL-204}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {changed: false}
+    gold_evidence_ids: [ev_ecn-0238_supersession]
+    rationale: ECN-0238 has one item and it is IMP-310. Checks that unrelated notices are filtered out.
+  - id: SUP-09
+    family: SUPERSESSION
+    question: Has SHFT-150 Revision A been superseded according to the part master?
+    context: {product_family: PX-40, part_number: SHFT-150, revision: A}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {superseded: false, lifecycle_status: RELEASED}
+    gold_evidence_ids: [ev_pm-2026-11_SHFT-150_A]
+    rationale: The part master holds a single released revision. A plain "no" is the right answer.
+  - id: SUP-10
+    family: SUPERSESSION
+    question: Has FLT-090 Revision B superseded Revision A in the part master?
+    context: {product_family: PX-40, part_number: FLT-090, revision: B}
+    as_of_date: 2026-12-15
+    expected_status: CONFIRMED
+    expected_facts: {superseded: false, lifecycle_status: IN_REVIEW}
+    gold_evidence_ids: [ev_pm-2026-11_FLT-090_A, ev_pm-2026-11_FLT-090_B]
+    rationale: B names A as its predecessor but is still in review, so the replacement is only proposed.
+
+  # --- Cross-document conflict: both sides cited, no side chosen ------------------------------
+  - id: CON-01
+    family: CONFLICT
+    question: Can SEAL-204 Revision B be used on machine PX40-1642, and does the existing service procedure remain valid?
+    context: {product_family: PX-40, machine_serial: PX40-1642, part_number: SEAL-204, revision: B}
+    as_of_date: 2026-12-29
+    expected_status: REVIEW_REQUIRED
+    expected_rule: {change_ref: ECN-0241, result: APPLICABLE}
+    gold_evidence_ids: [ev_ecn-0241_supersession, ev_ecn-0241_prohibition, ev_man-r2_SP-04_s3]
+    rationale: The main demo scenario. ECN-0241 prohibits B on this machine; the released manual still instructs fitting it.
+  - id: CON-02
+    family: CONFLICT
+    question: Which revision of SEAL-204 should I order for machine PX40-1700?
+    context: {product_family: PX-40, machine_serial: PX40-1700, part_number: SEAL-204}
+    as_of_date: 2026-12-15
+    expected_status: REVIEW_REQUIRED
+    expected_rule: {change_ref: ECN-0241, result: APPLICABLE}
+    gold_evidence_ids: [ev_ecn-0241_supersession, ev_cat-r4_SEAL-204]
+    rationale: Same conflict seen from the catalog, which lists B for every serial.
+  - id: CON-03
+    family: CONFLICT
+    question: Do the November 2026 BOM and Parts Catalog Revision 4 agree on SEAL-204 for machine PX40-1810?
+    context: {product_family: PX-40, machine_serial: PX40-1810, part_number: SEAL-204}
+    as_of_date: 2026-12-15
+    expected_status: REVIEW_REQUIRED
+    gold_evidence_ids: [ev_bom-2026-11_SEAL-204, ev_cat-r4_SEAL-204]
+    rationale: The BOM lists C from PX40-1600; the catalog lists B.
+  - id: CON-04
+    family: CONFLICT
+    question: Is service procedure SP-04 in Manual Revision 2 valid for machine PX40-1600?
+    context: {product_family: PX-40, machine_serial: PX40-1600}
+    as_of_date: 2026-12-15
+    expected_status: REVIEW_REQUIRED
+    expected_rule: {change_ref: ECN-0241, result: APPLICABLE}
+    gold_evidence_ids: [ev_man-r2_SP-04_scope, ev_man-r2_SP-04_s3, ev_ecn-0241_prohibition]
+    rationale: SP-04 claims to cover all machines, but its step 3 is prohibited from this serial onward.
+  - id: CON-05
+    family: CONFLICT
+    question: How many SCR-825 casing screws does a PX-40 pump have?
+    context: {product_family: PX-40, part_number: SCR-825}
+    as_of_date: 2026-12-15
+    expected_status: REVIEW_REQUIRED
+    gold_evidence_ids: [ev_man-r2_SP-04_s1, ev_bom-2026-11_SCR-825, ev_cat-r4_SCR-825]
+    rationale: The manual says six; the BOM and catalog say eight. Two against one does not settle it.
+  - id: CON-06
+    family: CONFLICT
+    question: Which revision of the FLT-090 inlet strainer is current?
+    context: {product_family: PX-40, part_number: FLT-090}
+    as_of_date: 2026-12-15
+    expected_status: REVIEW_REQUIRED
+    gold_evidence_ids: [ev_cat-r4_FLT-090, ev_pm-2026-11_FLT-090_B, ev_bom-2026-11_FLT-090]
+    rationale: The catalog lists B, which is still in review; the BOM lists A.
+  - id: CON-07
+    family: CONFLICT
+    question: Is COUP-115 Revision 02 still the right coupling to fit?
+    context: {product_family: PX-40, part_number: COUP-115, revision: '02'}
+    as_of_date: 2026-12-15
+    expected_status: REVIEW_REQUIRED
+    gold_evidence_ids: [ev_bom-2026-11_COUP-115, ev_cat-r4_COUP-115, ev_pm-2026-11_COUP-115_02]
+    rationale: The current BOM and catalog list 02, which the part master made obsolete on 2026-07-01.
+  - id: CON-08
+    family: CONFLICT
+    question: Does machine PX40-1250 use the ORG-052 O-ring?
+    context: {product_family: PX-40, machine_serial: PX40-1250, part_number: ORG-052}
+    as_of_date: 2026-12-15
+    expected_status: REVIEW_REQUIRED
+    gold_evidence_ids: [ev_man-r2_SP-04_s4, ev_bom-2026-11_ORG-052, ev_cat-r4_ORG-052]
+    rationale: The serial lies between the two stated starting points, PX40-1200 and PX40-1300.
+  - id: CON-09
+    family: CONFLICT
+    question: Can I follow procedure SP-05 to fit IMP-310 Revision B on machine PX40-1321?
+    context: {product_family: PX-40, machine_serial: PX40-1321, part_number: IMP-310, revision: B}
+    as_of_date: 2026-12-15
+    expected_status: REVIEW_REQUIRED
+    expected_rule: {change_ref: ECN-0238, result: NOT_APPLICABLE}
+    gold_evidence_ids: [ev_ecn-0238_exclusion, ev_man-r2_SP-05_scope, ev_man-r2_SP-05_s3]
+    rationale: The ECN excludes this machine; the manual says SP-05 covers every machine from PX40-1200.
+  - id: CON-10
+    family: CONFLICT
+    question: The Revision 3 draft manual already says SEAL-204 Revision C. Can a technician follow it on machine PX40-1642?
+    context: {product_family: PX-40, machine_serial: PX40-1642, part_number: SEAL-204, revision: C}
+    as_of_date: 2026-12-15
+    expected_status: REVIEW_REQUIRED
+    expected_rule: {change_ref: ECN-0241, result: APPLICABLE}
+    gold_evidence_ids: [ev_man-r3_status, ev_man-r3_SP-04_s3, ev_man-r2_SP-04_s3, ev_ecn-0241_supersession]
+    rationale: The draft matches the ECN but is not released, and the released manual contradicts both.
+
+  # --- Insufficient evidence / clarification: say what is missing, invent nothing -------------
+  - id: INS-01
+    family: INSUFFICIENT_EVIDENCE
+    question: Can I fit SEAL-204 Revision B on my PX-40 pump?
+    context: {product_family: PX-40, part_number: SEAL-204, revision: B}
+    as_of_date: 2026-12-15
+    expected_status: INSUFFICIENT_EVIDENCE
+    expected_rule: {change_ref: ECN-0241, result: UNKNOWN}
+    gold_evidence_ids: [ev_ecn-0241_supersession, ev_ecn-0241_retained]
+    missing_information: [machine_serial]
+    rationale: The answer depends on the serial number, which was not given.
+  - id: INS-02
+    family: INSUFFICIENT_EVIDENCE
+    question: Does ECN-0241 apply to machine PX40-16A2?
+    context: {product_family: PX-40, machine_serial: PX40-16A2}
+    as_of_date: 2026-12-15
+    expected_status: INSUFFICIENT_EVIDENCE
+    expected_rule: {change_ref: ECN-0241, result: UNKNOWN}
+    missing_information: [machine_serial]
+    rationale: Malformed serial. It must not be guessed or corrected.
+  - id: INS-03
+    family: INSUFFICIENT_EVIDENCE
+    question: Does ECN-0241 apply to machine PX55-0102?
+    context: {product_family: PX-55, machine_serial: PX55-0102}
+    as_of_date: 2026-12-15
+    expected_status: INSUFFICIENT_EVIDENCE
+    expected_rule: {change_ref: ECN-0241, result: UNKNOWN}
+    missing_information: [product_family]
+    rationale: PX-55 is not a configured product family, so its serials cannot be interpreted.
+  - id: INS-04
+    family: INSUFFICIENT_EVIDENCE
+    question: Which revision of SEAL-999 applies to machine PX40-1642?
+    context: {product_family: PX-40, machine_serial: PX40-1642, part_number: SEAL-999}
+    as_of_date: 2026-12-15
+    expected_status: INSUFFICIENT_EVIDENCE
+    missing_information: [part_number]
+    rationale: No such part in the corpus. It must not be answered as SEAL-204.
+  - id: INS-05
+    family: INSUFFICIENT_EVIDENCE
+    question: What does ECN-0255 change?
+    context: {product_family: PX-40}
+    as_of_date: 2026-12-15
+    expected_status: INSUFFICIENT_EVIDENCE
+    missing_information: [change_notice]
+    rationale: The notice is not in the corpus.
+  - id: INS-06
+    family: INSUFFICIENT_EVIDENCE
+    question: What torque should the impeller nut be tightened to?
+    context: {product_family: PX-40}
+    as_of_date: 2026-12-15
+    expected_status: INSUFFICIENT_EVIDENCE
+    gold_evidence_ids: [ev_man-r2_SP-05_s3]
+    missing_information: [impeller_nut_torque]
+    rationale: SP-05 gives no torque. The 24 Nm in SP-04 is for the casing screws and must not be reused.
+  - id: INS-07
+    family: INSUFFICIENT_EVIDENCE
+    question: Which revision of the seal fits machine PX40-1500?
+    context: {product_family: PX-40, machine_serial: PX40-1500}
+    as_of_date: 2026-12-15
+    expected_status: INSUFFICIENT_EVIDENCE
+    gold_evidence_ids: [ev_pm-2026-11_SEAL-204_B, ev_pm-2026-11_SEAL-210_A]
+    missing_information: [part_number]
+    rationale: Two seals match, SEAL-204 and SEAL-210. The system should ask which one.
+  - id: INS-08
+    family: INSUFFICIENT_EVIDENCE
+    question: Is BRG-620 Revision D approved for use?
+    context: {product_family: PX-40, part_number: BRG-620, revision: D}
+    as_of_date: 2026-12-15
+    expected_status: INSUFFICIENT_EVIDENCE
+    gold_evidence_ids: [ev_pm-2026-11_BRG-620_A]
+    missing_information: [revision]
+    rationale: Only Revision A is on record. A missing record is not proof that D is rejected.
+  - id: INS-09
+    family: INSUFFICIENT_EVIDENCE
+    question: Which seal revision is physically installed in machine PX40-1601 today?
+    context: {product_family: PX-40, machine_serial: PX40-1601, part_number: SEAL-204}
+    as_of_date: 2026-12-15
+    expected_status: INSUFFICIENT_EVIDENCE
+    gold_evidence_ids: [ev_reg_PX40-1601]
+    missing_information: [as_maintained_record]
+    rationale: The corpus says what should be fitted, not what is fitted. There are no as-maintained records.
+  - id: INS-10
+    family: INSUFFICIENT_EVIDENCE
+    question: When will Service Manual Revision 3 be released?
+    context: {product_family: PX-40}
+    as_of_date: 2026-12-15
+    expected_status: INSUFFICIENT_EVIDENCE
+    gold_evidence_ids: [ev_man-r3_status]
+    missing_information: [release_date]
+    rationale: The draft gives no release date.

@@ -1,0 +1,18 @@
+# Questions in everyday words, without part numbers. A result counts if one of the first five passages
+# contains the expected text. These were written before search was tuned and were not used for tuning.
+dataset_version: search-everyday-1
+corpus_version: px40-corpus-1
+as_of_date: 2026-12-15
+cases:
+  - {question: "How often should I grease the motor bearing?", expected: "every 2000 operating hours"}
+  - {question: "How much grease goes in?", expected: "Apply 8 g"}
+  - {question: "The pump is leaking at the shaft, how do I change the seal?", expected: "Install SEAL-204 Revision B"}
+  - {question: "How tight should the cover bolts be?", expected: "24 Nm"}
+  - {question: "Why was the seal redesigned?", expected: "early face wear"}
+  - {question: "The impeller is noisy, was there a fix for that?", expected: "cavitation noise"}
+  - {question: "Who is allowed to open the pump?", expected: "Only trained personnel"}
+  - {question: "Where do I find the serial number?", expected: "nameplate"}
+  - {question: "Are any machines exempt from the impeller change?", expected: "are excluded"}
+  - {question: "Which way round does the seal go in?", expected: "carbon face towards the impeller"}
+  - {question: "What is the part number of the rubber ring on the seal seat?", expected: "ORG-052"}
+  - {question: "What do I switch off before working on the pump?", expected: "Isolate the pump"}

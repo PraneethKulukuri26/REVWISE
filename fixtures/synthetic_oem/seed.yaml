@@ -1,0 +1,274 @@
+# Curated seed data for the fictional HydraFlow PX-40 corpus.
+# Spreadsheet rows and numbered procedure steps are read from the documents themselves.
+# Everything below was written by hand from the source page named beside it.
+corpus_version: px40-corpus-1
+
+tenant:
+  id: tn_hydraflow
+  name: HydraFlow Manufacturing (fictional)
+  config:
+    timezone: Asia/Kolkata
+    # Lower number = considered first. Authority never hides a conflict: see docs/decisions.md D1.
+    source_authority:
+      policy_version: authority-1
+      ranks:
+        APPROVED_ECN: 1
+        PART_MASTER: 2
+        RELEASED_MANUAL: 3
+        BOM_EXPORT: 3
+        CATALOG_EXPORT: 4
+        MACHINE_REGISTER: 4
+      never_authoritative: [DRAFT_MANUAL]
+      on_contradiction: REVIEW_REQUIRED
+
+product_family:
+  id: pf_px40
+  code: PX-40
+  name: PX-40 industrial coolant pump
+  serial_pattern: '^PX40-(\d{4})$'
+
+documents:
+  - id: doc_ecn-0241
+    ref: ECN-0241
+    type: ENGINEERING_CHANGE_NOTICE
+    title: ECN-0241 Mechanical shaft seal revision change
+    versions:
+      - {key: ecn-0241, label: Issue 1, status: RELEASED, authority: APPROVED_ECN, issued: 2026-10-14, effective: 2026-11-01, file: ECN-0241.pdf}
+  - id: doc_ecn-0238
+    ref: ECN-0238
+    type: ENGINEERING_CHANGE_NOTICE
+    title: ECN-0238 Impeller vane profile change
+    versions:
+      - {key: ecn-0238, label: Issue 1, status: RELEASED, authority: APPROVED_ECN, issued: 2026-03-02, effective: 2026-04-01, file: ECN-0238.pdf}
+  - id: doc_service-manual
+    ref: PX-40 Service Manual
+    type: SERVICE_MANUAL
+    title: PX-40 Service Manual
+    versions:
+      - {key: man-r1, label: Revision 1, status: SUPERSEDED, authority: RELEASED_MANUAL, issued: 2025-02-10, file: PX40-service-manual-r1.pdf}
+      - {key: man-r2, label: Revision 2, status: RELEASED, authority: RELEASED_MANUAL, issued: 2026-05-04, file: PX40-service-manual-r2.pdf}
+      - {key: man-r3, label: Revision 3 draft, status: DRAFT, authority: DRAFT_MANUAL, file: PX40-service-manual-r3-draft.pdf}
+  - id: doc_parts-catalog
+    ref: PX-40 Parts Catalog
+    type: PARTS_CATALOG
+    title: PX-40 Parts Catalog
+    versions:
+      - {key: cat-r3, label: Revision 3, status: SUPERSEDED, authority: CATALOG_EXPORT, issued: 2026-01-15, file: PX40-parts-catalog-r3.xlsx}
+      - {key: cat-r4, label: Revision 4, status: RELEASED, authority: CATALOG_EXPORT, issued: 2026-06-20, file: PX40-parts-catalog-r4.xlsx}
+  - id: doc_bom
+    ref: PX40-bom
+    type: BOM_EXPORT
+    title: PX-40 BOM export
+    versions:
+      - {key: bom-2026-09, label: 2026-09, status: SUPERSEDED, authority: BOM_EXPORT, issued: 2026-09-30, file: PX40-bom-2026-09.csv}
+      - {key: bom-2026-11, label: 2026-11, status: RELEASED, authority: BOM_EXPORT, issued: 2026-11-30, file: PX40-bom-2026-11.csv}
+  - id: doc_part-master
+    ref: part-master
+    type: PART_MASTER
+    title: HydraFlow part master
+    versions:
+      - {key: pm-2026-11, label: 2026-11, status: RELEASED, authority: PART_MASTER, issued: 2026-11-02, file: part-master-2026-11.csv}
+  - id: doc_machine-register
+    ref: PX40-machine-register
+    type: MACHINE_REGISTER
+    title: PX-40 machine register
+    versions:
+      - {key: reg, label: 2026-12, status: RELEASED, authority: MACHINE_REGISTER, issued: 2026-12-01, file: PX40-machine-register.csv}
+
+# Claims read by hand from PDF text. The quote must appear on the given page.
+claims:
+  - id: ev_ecn-0241_effective
+    version: ecn-0241
+    page: 1
+    quote: Effective date 2026-11-01
+    subject: {type: CHANGE_NOTICE, key: ECN-0241}
+    predicate: EFFECTIVE_FROM
+    object: {effective_date: '2026-11-01'}
+  - id: ev_ecn-0241_supersession
+    version: ecn-0241
+    page: 2
+    quote: SEAL-204 Revision C supersedes Revision B for machines PX40-1600 onward.
+    subject: {type: PART, key: SEAL-204}
+    predicate: SUPERSEDES_REVISION
+    object: {revision: C, previous_revision: B, serial_from: PX40-1600}
+  - id: ev_ecn-0241_prohibition
+    version: ecn-0241
+    page: 2
+    quote: From the effective date, do not install SEAL-204 Revision B on machines PX40-1600 onward.
+    subject: {type: PART, key: SEAL-204}
+    predicate: PROHIBITS_REVISION
+    object: {revision: B, serial_from: PX40-1600}
+  - id: ev_ecn-0241_retained
+    version: ecn-0241
+    page: 2
+    quote: Machines PX40-1599 and earlier continue to use SEAL-204 Revision B.
+    subject: {type: PART, key: SEAL-204}
+    predicate: RETAINS_REVISION
+    object: {revision: B, serial_to: PX40-1599}
+  - id: ev_ecn-0238_effective
+    version: ecn-0238
+    page: 1
+    quote: Effective date 2026-04-01
+    subject: {type: CHANGE_NOTICE, key: ECN-0238}
+    predicate: EFFECTIVE_FROM
+    object: {effective_date: '2026-04-01'}
+  - id: ev_ecn-0238_supersession
+    version: ecn-0238
+    page: 2
+    quote: IMP-310 Revision B supersedes Revision A for machines PX40-1200 to PX40-1499 inclusive.
+    subject: {type: PART, key: IMP-310}
+    predicate: SUPERSEDES_REVISION
+    object: {revision: B, previous_revision: A, serial_from: PX40-1200, serial_to: PX40-1499}
+  - id: ev_ecn-0238_exclusion
+    version: ecn-0238
+    page: 2
+    quote: Machines PX40-1320 to PX40-1324 are excluded because they use a special casing.
+    subject: {type: CHANGE_NOTICE, key: ECN-0238}
+    predicate: EXCLUDES_SERIALS
+    object: {serial_from: PX40-1320, serial_to: PX40-1324}
+  - id: ev_man-r2_SP-04_scope
+    version: man-r2
+    page: 4
+    quote: Procedure SP-04. Applies to all PX-40 machines.
+    subject: {type: PROCEDURE, key: SP-04}
+    predicate: APPLIES_TO
+    object: {product_family: PX-40}
+  - id: ev_man-r2_SP-05_scope
+    version: man-r2
+    page: 5
+    quote: Procedure SP-05. Applies to machines PX40-1200 onward.
+    subject: {type: PROCEDURE, key: SP-05}
+    predicate: APPLIES_TO
+    object: {serial_from: PX40-1200}
+  - id: ev_ecn-0241_status
+    version: ecn-0241
+    page: 1
+    quote: Status APPROVED
+    subject: {type: CHANGE_NOTICE, key: ECN-0241}
+    predicate: HAS_STATUS
+    object: {status: APPROVED}
+  - id: ev_ecn-0238_status
+    version: ecn-0238
+    page: 1
+    quote: Status APPROVED
+    subject: {type: CHANGE_NOTICE, key: ECN-0238}
+    predicate: HAS_STATUS
+    object: {status: APPROVED}
+  - id: ev_man-r1_status
+    version: man-r1
+    page: 1
+    quote: Status SUPERSEDED
+    subject: {type: DOCUMENT, key: PX-40 Service Manual Revision 1}
+    predicate: HAS_STATUS
+    object: {status: SUPERSEDED}
+  - id: ev_man-r2_status
+    version: man-r2
+    page: 1
+    quote: Status RELEASED
+    subject: {type: DOCUMENT, key: PX-40 Service Manual Revision 2}
+    predicate: HAS_STATUS
+    object: {status: RELEASED}
+  - id: ev_man-r1_SP-03_title
+    version: man-r1
+    page: 3
+    quote: 3. Lubricating the motor bearing
+    subject: {type: PROCEDURE, key: SP-03}
+    predicate: HAS_TITLE
+    object: {title: Lubricating the motor bearing}
+  - id: ev_man-r1_SP-04_title
+    version: man-r1
+    page: 4
+    quote: 4. Replacing the shaft seal
+    subject: {type: PROCEDURE, key: SP-04}
+    predicate: HAS_TITLE
+    object: {title: Replacing the shaft seal}
+  - id: ev_man-r2_SP-03_title
+    version: man-r2
+    page: 3
+    quote: 3. Lubricating the motor bearing
+    subject: {type: PROCEDURE, key: SP-03}
+    predicate: HAS_TITLE
+    object: {title: Lubricating the motor bearing}
+  - id: ev_man-r2_SP-04_title
+    version: man-r2
+    page: 4
+    quote: 4. Replacing the shaft seal
+    subject: {type: PROCEDURE, key: SP-04}
+    predicate: HAS_TITLE
+    object: {title: Replacing the shaft seal}
+  - id: ev_man-r2_SP-05_title
+    version: man-r2
+    page: 5
+    quote: 5. Replacing the impeller
+    subject: {type: PROCEDURE, key: SP-05}
+    predicate: HAS_TITLE
+    object: {title: Replacing the impeller}
+  - id: ev_man-r3_SP-04_title
+    version: man-r3
+    page: 2
+    quote: 4. Replacing the shaft seal
+    subject: {type: PROCEDURE, key: SP-04}
+    predicate: HAS_TITLE
+    object: {title: Replacing the shaft seal}
+  - id: ev_man-r3_status
+    version: man-r3
+    page: 1
+    quote: DRAFT - NOT RELEASED FOR SERVICE USE
+    subject: {type: DOCUMENT, key: PX-40 Service Manual Revision 3}
+    predicate: HAS_STATUS
+    object: {status: DRAFT}
+
+change_notices:
+  - ref: ECN-0241
+    version: ecn-0241
+    status: APPROVED
+    items:
+      - {item_no: 1, part: SEAL-204, previous: B, new: C, serial_from: PX40-1600, serial_to: null, exclusions: [], evidence: ev_ecn-0241_supersession}
+  - ref: ECN-0238
+    version: ecn-0238
+    status: APPROVED
+    items:
+      - {item_no: 1, part: IMP-310, previous: A, new: B, serial_from: PX40-1200, serial_to: PX40-1499, exclusions: [[PX40-1320, PX40-1324]], evidence: ev_ecn-0238_supersession}
+
+# Parts named in procedure steps. revision is null when the step does not state one.
+# quantity and serial_from appear only when the step states them.
+procedure_part_links:
+  - {version: man-r1, procedure: SP-03, step: 2, part: BRG-620, revision: A, relation: REFERENCES}
+  - {version: man-r1, procedure: SP-04, step: 2, part: ASM-400, revision: null, relation: REMOVES}
+  - {version: man-r1, procedure: SP-04, step: 3, part: SEAL-204, revision: A, relation: INSTALLS}
+  - {version: man-r2, procedure: SP-03, step: 2, part: BRG-620, revision: A, relation: REFERENCES}
+  - {version: man-r2, procedure: SP-04, step: 1, part: SCR-825, revision: null, relation: REMOVES, quantity: 6}
+  - {version: man-r2, procedure: SP-04, step: 2, part: ASM-400, revision: null, relation: REMOVES}
+  - {version: man-r2, procedure: SP-04, step: 3, part: SEAL-204, revision: B, relation: INSTALLS}
+  - {version: man-r2, procedure: SP-04, step: 4, part: ORG-052, revision: null, relation: INSTALLS, quantity: 2, serial_from: PX40-1300}
+  - {version: man-r2, procedure: SP-05, step: 3, part: IMP-310, revision: B, relation: INSTALLS}
+  - {version: man-r3, procedure: SP-04, step: 2, part: ASM-400, revision: null, relation: REMOVES}
+  - {version: man-r3, procedure: SP-04, step: 3, part: SEAL-204, revision: C, relation: INSTALLS, serial_from: PX40-1600}
+
+# Every disagreement between current documents that is there on purpose.
+# tests/unit/test_corpus.py fails if the documents disagree anywhere else.
+intentional_discrepancies:
+  - part: SEAL-204
+    attribute: revision
+    note: ECN-0241 and the November BOM say C from PX40-1600; Manual Revision 2 and Catalog Revision 4 still say B.
+    evidence: [ev_ecn-0241_supersession, ev_man-r2_SP-04_s3, ev_cat-r4_SEAL-204, ev_bom-2026-11_SEAL-204]
+  - part: SCR-825
+    attribute: quantity
+    note: Manual Revision 2 says six casing screws; the BOM and catalog say eight.
+    evidence: [ev_man-r2_SP-04_s1, ev_bom-2026-11_SCR-825, ev_cat-r4_SCR-825]
+  - part: FLT-090
+    attribute: revision
+    note: Catalog Revision 4 lists B, which the part master still shows as in review; the BOM lists A.
+    evidence: [ev_cat-r4_FLT-090, ev_pm-2026-11_FLT-090_B, ev_bom-2026-11_FLT-090]
+  - part: COUP-115
+    attribute: revision
+    note: The November BOM and Catalog Revision 4 list 02, which the part master made obsolete on 2026-07-01.
+    evidence: [ev_bom-2026-11_COUP-115, ev_cat-r4_COUP-115, ev_pm-2026-11_COUP-115_02]
+  - part: ORG-052
+    attribute: serial_from
+    note: Manual Revision 2 says from PX40-1300; the BOM and catalog say from PX40-1200.
+    evidence: [ev_man-r2_SP-04_s4, ev_bom-2026-11_ORG-052, ev_cat-r4_ORG-052]
+  - part: IMP-310
+    attribute: exclusions
+    note: ECN-0238 excludes PX40-1320 to PX40-1324; the manual, BOM and catalog do not mention the exclusion.
+    evidence: [ev_ecn-0238_exclusion, ev_man-r2_SP-05_scope, ev_bom-2026-11_IMP-310, ev_cat-r4_IMP-310]

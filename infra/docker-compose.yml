@@ -1,0 +1,76 @@
+# Database only, for development:   docker compose -f infra/docker-compose.yml up -d --wait
+# Everything:                       docker compose -f infra/docker-compose.yml --profile app up -d --build --wait
+name: revwise
+
+x-app: &app
+  image: revwise:local
+  build: ..
+  profiles: [app]
+  restart: unless-stopped
+  environment: &environment
+    DATABASE_URL: postgresql+psycopg://revwise:revwise@postgres:5432/revwise
+    STORAGE_DIR: /data/storage
+    MODEL_DIR: /data/models
+    OLLAMA_BASE_URL: http://host.docker.internal:11434 # Ollama runs on the host, outside Docker
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  volumes: ["revwise-data:/data"]
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  depends_on:
+    setup:
+      condition: service_completed_successfully
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    # Without this, PostgreSQL is process 1 and takes over health checks that were cut off. pg_isready then ends
+    # with code 2, which PostgreSQL mistakes for a crash of its own: it restarts and drops every connection.
+    init: true
+    environment:
+      POSTGRES_USER: revwise
+      POSTGRES_PASSWORD: revwise # local demo only; the port is bound to loopback
+      POSTGRES_DB: revwise
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - revwise-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U revwise -d revwise"]
+      interval: 3s
+      timeout: 10s
+      retries: 20
+
+  setup: # creates the tables and, the first time, the demo data; then stops
+    <<: *app
+    command: ["python", "-m", "apps.setup"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api: # also serves the web interface
+    <<: *app
+    ports: ["127.0.0.1:${APP_PORT:-8000}:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  worker: # the only service that gets the model settings and key
+    <<: *app
+    command: ["python", "-m", "apps.worker.main"]
+    env_file:
+      - path: ../.env
+        required: false
+
+  mcp:
+    <<: *app
+    command: ["python", "-m", "packages.mcp_server.main", "--host", "0.0.0.0", "--public-port", "${MCP_PORT:-8100}"]
+    ports: ["127.0.0.1:${MCP_PORT:-8100}:8100"]
+
+volumes:
+  revwise-pgdata:
+  revwise-data:

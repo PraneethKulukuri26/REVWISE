@@ -300,6 +300,10 @@ local work. Once it is set, no answer means no upload.
 **D60. Personal, expiring access tokens for a controlled demo.** They are random, stored only as a hash, and can be
 revoked. Single sign-on needs a choice of provider and is left for real use.
 
+**D61. REVWISE is licensed under AGPL-3.0.** PyMuPDF is free only under this licence; the alternative is a commercial
+licence from its maker. It also covers use over a network, so the interface links to the source code. Whoever runs a
+changed version must point that link (`SOURCE` in `apps/web/src/App.tsx`) to their own source.
+
 ## Known and accepted
 
 - **Pillow CVE-2026-137940.** No fixed version existed on 29 December 2026. Pillow is installed only because the
@@ -311,5 +315,3 @@ revoked. Single sign-on needs a choice of provider and is left for real use.
 
 - **Reading unfamiliar layouts.** Extraction uses fixed patterns. A model-based pass can be added once an API
   key is available. Its claims should start below the review threshold.
-- **PDF library licence (before publishing).** The guide specifies PyMuPDF, which is offered under AGPL or a
-  commercial licence. Check that this suits how the repository will be published.

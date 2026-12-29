@@ -11,6 +11,8 @@ import { Reviews } from "./pages/Reviews";
 import { EvidenceProvider } from "./pages/EvidenceViewer";
 import { Button, Field, Problem, field, useAction, words } from "./ui";
 
+/** The licence asks for this link. Whoever runs a changed version puts the address of their own source here. */
+const SOURCE = "https://github.com/PraneethKulukuri26/REVWISE";
 const Signed = createContext<Me | null>(null);
 export const useMe = () => useContext(Signed);
 /** The server enforces permissions. The interface only uses them to leave out what would be refused. */
@@ -65,7 +67,8 @@ export function App() {
           </Routes>
         </main>
         <footer className="mx-auto max-w-6xl px-4 pb-8 text-xs text-muted sm:px-6">
-          Demonstration with fictional companies, parts and documents. Not a source of repair instructions.
+          Demonstration with fictional companies, parts and documents. Not a source of repair instructions.{" "}
+          <a href={SOURCE} target="_blank" rel="noreferrer" className="underline underline-offset-2">Source code (AGPL-3.0)</a>
         </footer>
       </EvidenceProvider>
     </Signed>

@@ -156,3 +156,16 @@ starts servers itself can run `python -m packages.mcp_server.main --stdio` with 
   [release checklist](docs/release-checklist.md) lists every difference from the design documents.
 - **For invited people, not for the open internet.** The [public setup](docs/deployment.md) adds HTTPS, a virus scan
   and limits, but there is no single sign-on, backup or alerting.
+
+## Licence
+
+Copyright (C) 2026 PraneethKulukuri26
+
+REVWISE is free software under the [GNU Affero General Public License, version 3](LICENSE) (AGPL-3.0-only). You may
+use, change and share it. Whoever passes it on, or lets others use a changed version over a network, must offer them
+the source code of that version under the same licence. There is no warranty.
+
+It uses PyMuPDF, which is free under the same licence. The text recognition data in `packages/extraction/tessdata`
+comes from the Tesseract project under the [Apache License 2.0](packages/extraction/tessdata/LICENSE). The optional
+Claude Agent SDK brings the Claude Code program with it, which has
+[terms of its own](https://code.claude.com/docs/en/legal-and-compliance) and is not part of this repository.

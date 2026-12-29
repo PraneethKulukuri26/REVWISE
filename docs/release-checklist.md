@@ -30,12 +30,12 @@ checked on 29 December 2026 against the code and tests, twice. The drawings in b
 | Another language model, reading only the raw files, gives the same status for 68 of 70 questions and the same facts for all 25 that state one | `second_reading.json`; the two others are marked for the reviewer |
 | HTTPS, redirect and hidden developer pages | Tried with Caddy in front of the running application |
 | Benchmark values come from real runs and name their versions | Stored per run; [benchmark-results.json](benchmark-results.json) |
+| Licence: AGPL-3.0, which fits PyMuPDF and everything else included, with a link to the source in the interface | [LICENSE](../LICENSE), D61 |
 | Limits are stated | [README](../README.md), [evaluation.md](evaluation.md) |
 
 ## Open before publishing
 
 - [ ] A second person reviews the expected answers with `packages.evaluation.label_review` (D57).
-- [ ] Decide on the licence of PyMuPDF (AGPL or commercial).
 - [ ] Watch the recording in `docs/demo` once in full. It does not show scans, corrections or Gemini.
 - [ ] Send one message to a real Slack channel. So far this was only tested against a stand-in.
 - [ ] Put a demo online as described in [deployment.md](deployment.md).

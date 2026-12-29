@@ -15,7 +15,7 @@ COPY pyproject.toml uv.lock ./
 # "--extra agent-sdk" adds the Claude Agent SDK (about 160 MB) for MODEL_PROVIDER=claude-agent-sdk.
 ARG EXTRAS=""
 RUN uv sync --locked --no-dev --no-cache $EXTRAS
-COPY alembic.ini ./
+COPY LICENSE alembic.ini ./
 COPY migrations/ migrations/
 COPY fixtures/ fixtures/
 COPY packages/ packages/

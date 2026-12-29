@@ -48,6 +48,12 @@ test("a refused token is explained and not kept", async () => {
   expect(token.get()).toBeNull();
 });
 
+test("every visitor can get the source code, as the licence asks", async () => {
+  server({ "/me": VIEWER, "/investigations/inv_1": investigation });
+  show("/investigations/inv_1");
+  expect((await screen.findByRole("link", { name: /Source code/ })).getAttribute("href")).toMatch(/^https:/);
+});
+
 test("an answer shows both sides, its warnings and where each statement stands", async () => {
   server({ "/me": ADMIN, "/investigations/inv_1": investigation });
   show("/investigations/inv_1");

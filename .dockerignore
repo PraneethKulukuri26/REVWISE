@@ -1,5 +1,6 @@
 # Only what the image needs. Secrets and local data must never get into it.
 *
+!LICENSE
 !alembic.ini
 !apps
 !fixtures

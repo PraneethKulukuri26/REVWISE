@@ -1,6 +1,9 @@
 """Contract for the versioned gold set in fixtures/evaluation."""
 
+import hashlib
+import json
 from collections import Counter
+from collections.abc import Iterable
 from datetime import date
 from pathlib import Path
 from typing import Literal, Self
@@ -62,11 +65,25 @@ class GoldCase(_Strict):
         return self
 
 
+class Review(_Strict):
+    """Who agreed to all expected answers. `labels` is a checksum of what they saw."""
+
+    by: str = Field(min_length=1)
+    on: date
+    labels: str
+
+
+def checksum(cases: Iterable[GoldCase]) -> str:
+    text = json.dumps([c.model_dump(mode="json") for c in cases], sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
 class GoldSet(_Strict):
     dataset_version: str
     corpus_version: str
     purpose: Literal["development", "holdout"] = "development"
     frozen: bool
+    review: Review | None = None
     cases: list[GoldCase]
 
     @model_validator(mode="after")
@@ -77,6 +94,8 @@ class GoldSet(_Strict):
         counts = Counter(c.family for c in self.cases)
         if self.purpose == "development" and (set(counts.values()) != {10} or len(counts) != 5):
             raise ValueError(f"expected five families of ten cases, got {dict(counts)}")
+        if self.frozen and (self.review is None or self.review.labels != checksum(self.cases)):
+            raise ValueError("frozen, but these are not the reviewed labels: review them again")
         return self
 
 

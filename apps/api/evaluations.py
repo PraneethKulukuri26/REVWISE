@@ -24,7 +24,7 @@ Start = Annotated[Access, _access("evaluations:run")]
 class RunRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     # claude-code is left out: it uses one person's sign-in, so it is started by that person on the machine.
-    provider: Literal["rules", "ollama", "anthropic", "gemini"]
+    provider: Literal["rules", "ollama", "anthropic", "gemini", "claude-agent-sdk"]
     gold_set: Literal["development", "holdout"] = "development"
 
 

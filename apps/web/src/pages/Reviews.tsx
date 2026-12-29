@@ -4,6 +4,7 @@ import { useMay, useMe } from "../App";
 import { type Draft, type Investigation, type Review, type ReviewEvent, type ReviewState, post } from "../api";
 import { Badge, Button, Card, Empty, Field, Loaded, PageTitle, Problem, field, useAction, useLoad, when, words } from "../ui";
 import { ConflictTable } from "./InvestigationPage";
+import { SlackMessage } from "./SlackMessage";
 
 export function Reviews() {
   const { hash } = useLocation();
@@ -127,6 +128,7 @@ function Decide({ review: r, reload }: { review: Review; reload: () => void }) {
             <p className="text-muted">Based on: {d.documents.join("; ")}</p>
           </div>
         )}
+        <SlackMessage reviewId={r.id} />
       </div>
     );
   }

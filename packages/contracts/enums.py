@@ -69,6 +69,14 @@ class Priority(StrEnum):
 class DraftKind(StrEnum):
     IMPACT_REPORT = "IMPACT_REPORT"
     DEALER_NOTIFICATION = "DEALER_NOTIFICATION"
+    SLACK_MESSAGE = "SLACK_MESSAGE"
+
+
+class DeliveryState(StrEnum):
+    SENDING = "SENDING"
+    SENT = "SENT"
+    FAILED = "FAILED"  # certainly not delivered
+    UNKNOWN = "UNKNOWN"  # may have been delivered
 
 
 class Role(StrEnum):

@@ -3,7 +3,7 @@
 //   node e2e/demo.mjs http://localhost:8000 ACCESS_TOKEN
 //
 // It needs an administrator token for a freshly seeded demo tenant, because it asks questions, decides a review
-// and publishes two documents. Run the benchmark for the development questions there first, because the last scene
+// and publishes two documents. It sends nothing to Slack. Run the benchmark for the development questions there first, because the last scene
 // shows its result. It uses the installed Microsoft Edge. Results go to docs/demo.
 
 import { mkdirSync, readdirSync, renameSync, rmSync } from "node:fs";
@@ -16,6 +16,7 @@ if (!token) throw new Error("Give an access token as the second argument.");
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const out = join(root, "docs", "demo");
 const corrected = join(root, "fixtures", "synthetic_oem", "corrected");
+const drafts = join(root, "fixtures", "synthetic_oem", "drafts");
 const size = { width: 1280, height: 800 };
 const QUESTION = "Can SEAL-204 Revision B be used on machine PX40-1642, and does the existing service procedure remain valid?";
 const AGAIN = "Which SEAL-204 revision fits machine PX40-1642 now, and can procedure SP-04 be followed on it?";
@@ -87,6 +88,12 @@ try {
   await page.getByText("ECN-0241 Mechanical shaft seal revision change").waitFor();
   await say("It works from change notices, service manuals, catalogs, parts lists and a machine register.");
 
+  await go("Disagreements");
+  await page.getByText("Look here first").first().waitFor();
+  await say("Nobody asked yet, but REVWISE has already found where the current documents contradict each other.");
+  await picture("7-disagreements");
+  await go("Documents");
+
   await page.getByRole("link", { name: /^ECN-0241/ }).first().click();
   const used = page.getByRole("table", { name: "Where SEAL-204 is used" });
   await used.waitFor();
@@ -121,10 +128,17 @@ try {
   await page.getByText("Assigned to you.").waitFor();
   await page.getByLabel(/Decision and reason/).fill("Fit Revision C from PX40-1600 onward. Correct the manual and the catalog.");
   await page.getByLabel(/Decision and reason/).scrollIntoViewIfNeeded();
-  await say("A person decides, with a reason that is recorded. The software cannot approve or send anything.");
+  await say("A person decides, with a reason that is recorded. The software cannot approve anything itself.");
   await button("Approve").click();
   await page.getByText(/^.?Approved$/).first().waitFor();
   await picture("3-review");
+  await button("Draft a Slack message").click();
+  const message = page.getByRole("region", { name: "Slack message" });
+  await message.getByText(/^Engineering decision/).waitFor();
+  await message.scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 200);
+  await say("The approved decision becomes a message for Slack. It is sent once, and only if an administrator says so.");
+  await picture("8-slack");
 
   await publish("PX40-service-manual-r3.pdf", "PX-40 Service Manual, Revision 3", "SCR-825 quantity");
   await say("The corrected manual is uploaded, read and published. That settles two disagreements.");
@@ -136,6 +150,16 @@ try {
   await page.evaluate(() => window.scrollTo(0, 0));
   await say("Now the current documents agree, and the same machine gets a clear answer.");
   await picture("5-confirmed");
+
+  await go("Documents");
+  await page.getByLabel(/^File/).setInputFiles(join(drafts, "ECN-0262.pdf"));
+  await button("Upload").click();
+  const todo = page.getByText(/to be updated first/);
+  await todo.waitFor({ timeout: 60_000 });
+  await todo.scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 250);
+  await say("This change is still a draft. REVWISE shows which documents must be updated before it is released.");
+  await picture("9-before-release");
 
   await go("Evaluation");
   await page.getByRole("heading", { name: "50 development cases", exact: true }).waitFor();

@@ -3,7 +3,7 @@
 import json
 import time
 from collections.abc import Iterator, Sequence
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Annotated, Any, Literal
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 from apps.api.auth import allowed
 from apps.api.documents import Access, _access
 from apps.api.errors import ApiError
+from packages import config
 from packages.access import Caller
 from packages.contracts import investigations as c
 from packages.contracts.enums import AnswerStatus, InvestigationState, ReviewState
@@ -43,6 +44,12 @@ def start(access: Create, body: c.InvestigationRequest) -> c.Queued:
     waiting = select(func.count()).select_from(m.Investigation).where(m.Investigation.state.not_in(_FINAL))
     if session.scalar(waiting) >= MAX_WAITING:
         raise ApiError(429, "TOO_MANY_WAITING", "Too many investigations are waiting. Try again later.")
+    if limit := config.questions_per_day():
+        since = datetime.now(UTC) - timedelta(days=1)
+        recent = select(func.count()).select_from(m.Investigation).where(m.Investigation.created_at > since)
+        if session.scalar(recent) >= limit:
+            message = f"This workspace may ask {limit} questions in 24 hours. Try again tomorrow."
+            raise ApiError(429, "DAILY_LIMIT", message)
     if chosen := body.context.document_ids:
         if len(service.published_names(session, chosen)) < len(set(chosen)):
             message = "A chosen document does not exist or is not published."
@@ -236,6 +243,14 @@ def draft_notification(
     made = _use(request, caller, service.draft_dealer_notification, review_case_id=review_id,
                 audience_context=body.audience_context)  # fmt: skip
     return c.DraftResult(**made)
+
+
+@router.post("/reviews/{review_id}/slack-message")
+def draft_slack_message(
+    request: Request, caller: Annotated[Caller, Depends(allowed("comms:draft"))], review_id: str
+) -> c.DraftResult:
+    """Word a Slack message for an approved case. Sending it is a separate step (apps/api/deliveries.py)."""
+    return c.DraftResult(**_use(request, caller, service.draft_slack_message, review_case_id=review_id))
 
 
 # --- helpers -------------------------------------------------------------------------------------

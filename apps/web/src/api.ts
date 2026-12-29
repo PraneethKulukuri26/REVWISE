@@ -115,6 +115,8 @@ export interface Discrepancy {
   owner_id: string | null; owner: string | null; due_on: string | null; note: string | null;
 }
 export interface Draft { draft_id: string; kind: string; draft: Record<string, unknown> }
+export interface SlackBlock { type: string; text?: { text: string }; elements?: { text: string }[] }
+export interface Delivery { state: "SENDING" | "SENT" | "FAILED" | "UNKNOWN"; error: string | null; started_at: string }
 
 export class ApiError extends Error {
   constructor(readonly status: number, readonly code: string, message: string, readonly problems: string[] = []) {

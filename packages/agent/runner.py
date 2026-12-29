@@ -12,7 +12,8 @@ from sqlalchemy.orm import Session
 
 from packages import config
 from packages.access import caller_for_user
-from packages.agent import claude, gemini, ollama
+from packages.agent import agent_sdk, claude, gemini, ollama
+from packages.agent.agent_sdk import AgentSdkProvider
 from packages.agent.answer import ToolRecord
 from packages.agent.claude import ClaudeProvider
 from packages.agent.claude_code import ClaudeCodeProvider
@@ -20,7 +21,7 @@ from packages.agent.gemini import GeminiProvider
 from packages.agent.loop import Limits, Outcome, investigate
 from packages.agent.ollama import OllamaProvider
 from packages.agent.prompt import PROMPT_VERSION
-from packages.agent.provider import ModelProblem, ModelProvider
+from packages.agent.provider import AgentProvider, ModelProblem, ModelProvider
 from packages.agent.rules_only import MODEL_ID, RulesOnlyProvider
 from packages.contracts.enums import InvestigationState as State
 from packages.domain import models as m
@@ -32,16 +33,16 @@ from packages.tools.service import ToolContext, published_names
 log = logging.getLogger(__name__)
 MAX_ATTEMPTS = 2
 ABANDONED_AFTER = timedelta(minutes=10)  # longer than any investigation may take
-ProviderFactory = Callable[[str, dict[str, Any]], ModelProvider]
+ProviderFactory = Callable[[str, dict[str, Any]], ModelProvider | AgentProvider]
 
 
-def configured_provider(question: str, context: dict[str, Any]) -> ModelProvider:
+def configured_provider(question: str, context: dict[str, Any]) -> ModelProvider | AgentProvider:
     return provider_named(config.model_provider(), question, context)
 
 
 def model_named(provider: str) -> str:
     """The model a provider would use, before any is called."""
-    models = {"anthropic": config.anthropic_model(), "claude-code": config.anthropic_model()}
+    models = dict.fromkeys(("anthropic", "claude-agent-sdk", "claude-code"), config.anthropic_model())
     models |= {"gemini": config.gemini_model(), "ollama": config.ollama_model(), "rules": MODEL_ID}
     return models.get(provider, "")
 
@@ -56,14 +57,19 @@ def settings_of(provider: str) -> dict[str, Any]:
     if provider == "ollama":
         layers = config.ollama_gpu_layers()
         return limits | {"temperature": 0, "context_tokens": ollama.CONTEXT_TOKENS, "gpu_layers": layers}
+    if provider == "claude-agent-sdk":
+        return limits | {"effort": agent_sdk.EFFORT, "loop": "Claude Agent SDK"}
     if provider == "claude-code":
         return limits | {"effort": "program default"}
     return limits
 
 
-def provider_named(name: str, question: str, context: dict[str, Any]) -> ModelProvider:
+def provider_named(name: str, question: str, context: dict[str, Any]) -> ModelProvider | AgentProvider:
     if name == "anthropic":
         return ClaudeProvider(config.anthropic_model())
+    if name == "claude-agent-sdk":
+        own = config.agent_sdk_own_sign_in()
+        return AgentSdkProvider(config.anthropic_model(), config.anthropic_key(), own)
     if name == "gemini":
         return GeminiProvider(config.gemini_model(), config.gemini_key())
     if name == "ollama":
@@ -74,7 +80,8 @@ def provider_named(name: str, question: str, context: dict[str, Any]) -> ModelPr
     if name == "rules":
         return RulesOnlyProvider(question, context)
     raise ModelProblem(
-        "MODEL_NOT_CONFIGURED", "MODEL_PROVIDER must be anthropic, gemini, ollama, claude-code or rules"
+        "MODEL_NOT_CONFIGURED",
+        "MODEL_PROVIDER must be anthropic, gemini, ollama, claude-agent-sdk, claude-code or rules",
     )
 
 

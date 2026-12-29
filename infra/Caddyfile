@@ -1,0 +1,11 @@
+# HTTPS for a public address. Caddy gets and renews the certificate by itself.
+{$DOMAIN} {
+	encode
+	header Strict-Transport-Security "max-age=31536000"
+	# The API description is for developers, not for visitors.
+	@developers path /docs* /redoc* /openapi.json
+	respond @developers 404
+	reverse_proxy {$UPSTREAM:api:8000} {
+		flush_interval -1 # the steps of an investigation are shown as they happen
+	}
+}

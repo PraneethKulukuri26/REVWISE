@@ -16,6 +16,7 @@ from packages.contracts.enums import RunState
 from packages.domain import models as m
 from packages.extraction import EXTRACTOR_VERSION, PARSER_VERSION
 from packages.extraction.parsers import check_file
+from packages.ingestion.malware import check_for_malware
 from packages.ingestion.storage import Storage
 
 
@@ -31,6 +32,7 @@ def receive_file(
     """Store a new file and queue it. The same bytes twice return the existing file and False."""
     name = "".join(c for c in PureWindowsPath(filename).name if c.isprintable())[-200:]
     check_file(name, data)
+    check_for_malware(data)
     digest = hashlib.sha256(data).hexdigest()
     same_bytes = select(m.DocumentVersion).where(m.DocumentVersion.checksum_sha256 == digest)
     if existing := session.scalar(same_bytes):

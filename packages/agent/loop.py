@@ -24,6 +24,7 @@ from packages.agent.answer import (
 )
 from packages.agent.prompt import SYSTEM, opening
 from packages.agent.provider import (
+    AgentProvider,
     ModelProblem,
     ModelProvider,
     ModelTurn,
@@ -74,7 +75,7 @@ Event = Callable[[ToolRecord, bool, int], None]  # record, is error, millisecond
 
 async def investigate(
     ctx: ToolContext,
-    provider: ModelProvider,
+    provider: ModelProvider | AgentProvider,
     question: str,
     context: dict[str, Any],
     as_of: date,
@@ -103,6 +104,7 @@ class _Run:
         self.asked = replace(asked, names_a_source=asked.names_a_source or bool(ctx.documents))
         self.records: list[ToolRecord] = []
         self.outcome = Outcome()
+        self.calls_made, self.corrections, self.accepted = 0, 0, False
 
     def stop(self, code: str, message: str) -> None:
         self.outcome.answer = None
@@ -118,7 +120,12 @@ class _Run:
             submit = ToolSpec(SUBMIT, "Finish the investigation with this answer.", schema)
             # The client wraps errors raised in this block, so carry them out and raise them afterwards.
             try:
-                await self._converse(client, [*tools, submit])
+                if hasattr(self.provider, "investigate"):
+                    await self._delegate(client, [*tools, submit])
+                else:
+                    await self._converse(client, [*tools, submit])
+                if not self.accepted:
+                    await self._fall_back()
             except Exception as error:
                 failure = error
         if failure:
@@ -126,9 +133,7 @@ class _Run:
 
     async def _converse(self, client: Client, tools: list[ToolSpec]) -> None:
         schemas = {t.name: Draft202012Validator(t.schema) for t in tools}
-        chosen = self.ctx.documents.values()
-        turns: list[Turn] = [UserTurn(opening(self.question, self.context, self.as_of, chosen))]
-        calls_made, corrections = 0, 0
+        turns: list[Turn] = [UserTurn(self._opening())]
         for _ in range(self.limits.turns):
             reply = await self._ask_model(turns, tools)
             turns.append(reply)
@@ -137,23 +142,51 @@ class _Run:
                 continue
             results = []
             for call in reply.calls:
-                if call.name == SUBMIT:
-                    rejected = await self._judge(call)
-                    if rejected is None:
-                        return
-                    corrections += 1
-                    self.outcome.rejections.append(rejected[:500])
-                    results.append(ToolResult(call.id, call.name, rejected, True))
-                elif calls_made >= self.limits.tool_calls:
-                    message = f"No tool calls are left. Call {SUBMIT} with what you have."
-                    results.append(ToolResult(call.id, call.name, message, True))
-                else:
-                    calls_made += 1
-                    results.append(await self._use_tool(client, call, schemas))
+                results.append(await self._handle(client, call, schemas))
+                if self.accepted:
+                    return
             turns.append(ToolTurn(tuple(results)))
-            if corrections > self.limits.corrections:
-                break
-        await self._fall_back()
+            if self._finished():
+                return
+
+    async def _delegate(self, client: Client, tools: list[ToolSpec]) -> None:
+        """The provider runs the loop, but can do nothing except through `handle`."""
+        schemas = {t.name: Draft202012Validator(t.schema) for t in tools}
+
+        async def handle(call: ToolCall) -> tuple[ToolResult, bool]:
+            if self._finished():
+                return ToolResult(call.id, call.name, "The investigation is finished.", True), True
+            result = await self._handle(client, call, schemas)
+            return result, self._finished()
+
+        try:
+            run = await self.provider.investigate(SYSTEM, self._opening(), tools, handle, self.limits.turns)
+        except ModelProblem:
+            if not self.accepted:  # an answer that passed the checks stays valid
+                raise
+        else:
+            self.outcome.model_id, self.outcome.usage = run.model_id, run.usage
+
+    def _opening(self) -> str:
+        return opening(self.question, self.context, self.as_of, self.ctx.documents.values())
+
+    def _finished(self) -> bool:
+        return self.accepted or self.corrections > self.limits.corrections
+
+    async def _handle(self, client: Client, call: ToolCall, schemas: dict[str, Any]) -> ToolResult:
+        if call.name == SUBMIT:
+            rejected = await self._judge(call)
+            if rejected is None:
+                self.accepted = True
+                return ToolResult(call.id, call.name, "The answer was accepted.", False)
+            self.corrections += 1
+            self.outcome.rejections.append(rejected[:500])
+            return ToolResult(call.id, call.name, rejected, True)
+        if self.calls_made >= self.limits.tool_calls:
+            message = f"No tool calls are left. Call {SUBMIT} with what you have."
+            return ToolResult(call.id, call.name, message, True)
+        self.calls_made += 1
+        return await self._use_tool(client, call, schemas)
 
     async def _ask_model(self, turns: list[Turn], tools: list[ToolSpec]) -> ModelTurn:
         try:

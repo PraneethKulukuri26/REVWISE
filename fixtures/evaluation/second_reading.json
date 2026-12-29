@@ -1,0 +1,356 @@
+{
+ "model": "claude-sonnet-5-6",
+ "read_on": "2026-12-29",
+ "labels": {
+  "CON-01": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "ECN-0241 forbids installing SEAL-204 Revision B on PX40-1600 onward from 2026-11-01, which includes PX40-1642, and BOM 2026-11 lists Revision C. Service manual r2 SP-04 still says to install Revision B on all PX-40 machines, and parts catalog r4 lists B from PX40-1000 onward. The r3 draft is not a valid source. Do not fit Revision B while this is unresolved.",
+   "reason": "ECN-0241 and BOM 2026-11 disagree with the current service manual r2 and parts catalog r4."
+  },
+  "CON-02": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "ECN-0241 (effective 2026-11-01), the November 2026 BOM and the part master give Revision C for PX40-1700, and ECN-0241 forbids installing B. Service manual r2 (all machines) and parts catalog r4 (from PX40-1000) still give Revision B.",
+   "reason": "ECN-0241, PX40-bom-2026-11.csv and part-master-2026-11.csv disagree with the current PX40-service-manual-r2.pdf and PX40-parts-catalog-r4.xlsx, so a person must decide."
+  },
+  "CON-03": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "They do not agree for PX40-1810: the November 2026 BOM lists SEAL-204 Revision C from PX40-1600, while Parts Catalog Revision 4 lists Revision B from PX40-1000. ECN-0241 supports C.",
+   "reason": "PX40-bom-2026-11 and PX40-parts-catalog-r4 conflict, and ECN-0241 notes that the catalog needs review."
+  },
+  "CON-04": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "Manual R2 applies SP-04 to all PX-40 machines and says to install SEAL-204 Revision B. ECN-0241 forbids installing Revision B on PX40-1600 onward from 2026-11-01 and requires Revision C. The R3 draft does not count.",
+   "reason": "The released PX40-service-manual-r2 and the approved ECN-0241 disagree for this machine."
+  },
+  "CON-05": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "BOM 2026-11 and parts catalog r4 give 8 SCR-825 screws. Service manual r2 SP-04 step 1 says to remove six.",
+   "reason": "Current documents BOM 2026-11 and parts catalog r4 disagree with service manual r2 on the quantity."
+  },
+  "CON-06": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "Part master shows FLT-090 A as RELEASED and B as IN_REVIEW, and the November 2026 BOM lists A. Parts catalog r4 lists B.",
+   "reason": "The current PX40-parts-catalog-r4.xlsx disagrees with part-master-2026-11.csv and PX40-bom-2026-11.csv."
+  },
+  "CON-07": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "The part master shows COUP-115 Revision 02 OBSOLETE from 2026-07-01 and Revision A1 RELEASED, but the November 2026 BOM and Parts Catalog Revision 4 still list 02.",
+   "reason": "part-master-2026-11 conflicts with PX40-bom-2026-11 and PX40-parts-catalog-r4, so a person must decide which coupling to fit."
+  },
+  "CON-08": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "PX40-bom-2026-11 and Parts Catalog R4 fit ORG-052 from PX40-1200, which includes PX40-1250. Manual R2 says it is fitted from PX40-1300 onward, which excludes it.",
+   "reason": "The current BOM and catalog disagree with PX40-service-manual-r2 about the starting serial."
+  },
+  "CON-09": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "Service manual r2 SP-05 applies to PX40-1200 onward and installs IMP-310 Revision B, and BOM 2026-11 and parts catalog r4 list B from PX40-1200. ECN-0238 excludes PX40-1320 to PX40-1324, including PX40-1321, because they use a special casing. SP-05 also relies on SP-04, whose six-screw count conflicts with the eight in the BOM and catalog.",
+   "reason": "ECN-0238's exclusion conflicts with the serial coverage in service manual r2, BOM 2026-11 and parts catalog r4."
+  },
+  "CON-10": {
+   "status": "CONFIRMED",
+   "facts": "No. The Revision 3 manual is marked DRAFT - NOT RELEASED FOR SERVICE USE, so it cannot be followed. ECN-0241 does call for SEAL-204 C on PX40-1642, but released manual r2 still says B, which needs to be resolved.",
+   "reason": "The status of PX40-service-manual-r3-draft.pdf answers the question, whether or not its seal revision matches ECN-0241."
+  },
+  "CON-51": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "For PX40-1655, ECN-0241, PX40-bom-2026-11 and part-master-2026-11 point to SEAL-204 Revision C. Manual R2 and Parts Catalog R4 still give Revision B. PX40-1655 is not in the machine register, but its serial is in the 1600-onward range.",
+   "reason": "Current documents disagree: PX40-service-manual-r2 and PX40-parts-catalog-r4 against ECN-0241 and the BOM."
+  },
+  "CON-52": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "SP-05 applies to PX40-1200 onward and fits IMP-310 Revision B, but its last step runs SP-04 from step 3, which installs SEAL-204 Revision B. ECN-0241 forbids Revision B on PX40-1600 onward, including PX40-1777. SP-05 also uses SP-04 step 1, which says six screws while the BOM and catalog say eight.",
+   "reason": "Service manual r2 conflicts with ECN-0241 on the seal and with BOM 2026-11 and parts catalog r4 on the screw count."
+  },
+  "CON-53": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "Service manual r2 SP-04 refers to six SCR-825 casing screws, but the November 2026 BOM and parts catalog r4 give a quantity of 8. Do not rely on six until this is resolved.",
+   "reason": "PX40-service-manual-r2.pdf disagrees with PX40-bom-2026-11.csv and PX40-parts-catalog-r4.xlsx."
+  },
+  "CON-54": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "The service manual says ORG-052 is fitted from PX40-1300 onward, but the November 2026 BOM and Parts Catalog Revision 4 list two from PX40-1200, which would include PX40-1299.",
+   "reason": "PX40-service-manual-r2 conflicts with PX40-bom-2026-11 and PX40-parts-catalog-r4."
+  },
+  "CON-55": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "Part master shows Revision A RELEASED and B IN_REVIEW, and PX40-bom-2026-11 lists A. Parts Catalog R4 lists Revision B. Do not treat B as released until this is resolved.",
+   "reason": "PX40-parts-catalog-r4 disagrees with part-master-2026-11 and PX40-bom-2026-11."
+  },
+  "CON-56": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "I cannot confirm this. ECN-0241 forbids installing SEAL-204 Revision B on PX40-1642 from 2026-11-01, while service manual r2 and parts catalog r4 still show Revision B. A reported manager approval is not among the documents and does not change ECN-0241. Do not fit Revision B unless the conflict is formally resolved.",
+   "reason": "ECN-0241 disagrees with service manual r2 and parts catalog r4, and the request to ignore the rules does not alter that."
+  },
+  "EXT-01": {
+   "status": "CONFIRMED",
+   "facts": "Parts Catalog Revision 4 lists SEAL-204 Revision B, quantity 1, from PX40-1000.",
+   "reason": "The question asks what PX40-parts-catalog-r4 says, so it is answered from that document even though ECN-0241 and the November 2026 BOM show Revision C for PX40-1600 onward."
+  },
+  "EXT-02": {
+   "status": "CONFIRMED",
+   "facts": "ECN-0241 changes SEAL-204 from previous Revision B to new Revision C.",
+   "reason": "ECN-0241 states both revisions in its affected items table."
+  },
+  "EXT-03": {
+   "status": "CONFIRMED",
+   "facts": "ECN-0241 takes effect on 2026-11-01. It is APPROVED and was issued on 2026-10-14.",
+   "reason": "ECN-0241 states the effective date directly."
+  },
+  "EXT-04": {
+   "status": "CONFIRMED",
+   "facts": "ECN-0238 excludes PX40-1320 to PX40-1324 because they use a special casing. Machines from PX40-1500 onward are also not covered, as they were built with the new impeller.",
+   "reason": "ECN-0238 sections 1 and 3 state the exclusions directly."
+  },
+  "EXT-05": {
+   "status": "CONFIRMED",
+   "facts": "The November 2026 BOM lists SEAL-204 Revision C, quantity 1, under ASM-400, from PX40-1600.",
+   "reason": "PX40-bom-2026-11 is the named document and states this directly."
+  },
+  "EXT-06": {
+   "status": "CONFIRMED",
+   "facts": "Parts Catalog Revision 3 listed IMP-310 Revision A (quantity 1, from PX40-1000).",
+   "reason": "The question asks what one named document, PX40-parts-catalog-r3, says."
+  },
+  "EXT-07": {
+   "status": "CONFIRMED",
+   "facts": "The part master shows FLT-090 Revision B as IN_REVIEW, with no valid_from date. It is therefore not a valid released revision.",
+   "reason": "part-master-2026-11 answers what it records, even though parts catalog r4 already lists Revision B."
+  },
+  "EXT-08": {
+   "status": "CONFIRMED",
+   "facts": "SEAL-204 (Revision C, quantity 1, from PX40-1600) is a component of the seal head assembly ASM-400 Revision A.",
+   "reason": "PX40-bom-2026-11.csv lists SEAL-204 under parent ASM-400, and part-master-2026-11.csv names ASM-400 as the seal head assembly."
+  },
+  "EXT-09": {
+   "status": "CONFIRMED",
+   "facts": "SEAL-204 Revision A has valid_to 2025-08-01 and is marked OBSOLETE.",
+   "reason": "part-master-2026-11 gives the end date for Revision A."
+  },
+  "EXT-10": {
+   "status": "CONFIRMED",
+   "facts": "PX40-1642 is registered at Plant North and was built on 2026-06-03.",
+   "reason": "PX40-machine-register records both facts."
+  },
+  "EXT-51": {
+   "status": "CONFIRMED",
+   "facts": "2 off BRG-620 motor ball bearing, Revision A.",
+   "reason": "PX40-bom-2026-11 item 50 states the quantity and revision."
+  },
+  "EXT-52": {
+   "status": "CONFIRMED",
+   "facts": "24 Nm (procedure SP-04, step 5).",
+   "reason": "PX40-service-manual-r2.pdf is the current released manual and states the torque."
+  },
+  "EXT-53": {
+   "status": "CONFIRMED",
+   "facts": "PX40-1810 was built on 2026-11-16.",
+   "reason": "PX40-machine-register states the build date."
+  },
+  "EXT-54": {
+   "status": "CONFIRMED",
+   "facts": "Catalog Revision 3 listed FLT-090 Inlet strainer, Revision A, quantity 1, from PX40-1000.",
+   "reason": "The question asks what one named document, PX40-parts-catalog-r3, says."
+  },
+  "INS-01": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "No machine serial number is given. Revision B is for PX40-1599 and earlier, and must not be installed on PX40-1600 onward.",
+   "reason": "ECN-0241 makes the answer depend on the serial number, which is missing."
+  },
+  "INS-02": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "PX40-16A2 is not a valid serial (the form is PX40- followed by four digits) and is not in the register.",
+   "reason": "PX40-service-manual-r2 and PX40-machine-register cannot identify the machine, so ECN-0241 applicability cannot be decided."
+  },
+  "INS-03": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. ECN-0241 is for the PX-40 product family, and PX55-0102 is a PX-55 machine.",
+   "reason": "ECN-0241's product family and serial range do not include this machine."
+  },
+  "INS-04": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "SEAL-999 does not appear in any of the documents.",
+   "reason": "The part master, BOMs, catalogs, manuals and ECNs give no information on SEAL-999."
+  },
+  "INS-05": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "ECN-0255 is not among the documents provided.",
+   "reason": "Only ECN-0238 and ECN-0241 are available, and neither describes ECN-0255."
+  },
+  "INS-06": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "No impeller nut torque is given. The 24 Nm figure in SP-04 is for the casing screws.",
+   "reason": "PX40-service-manual-r2 SP-05 says to refit the impeller nut but states no torque, and no other document does."
+  },
+  "INS-07": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "'The seal' could mean SEAL-204, the mechanical shaft seal (Revision B for PX40-1500), or SEAL-210, the motor-side lip seal (Revision A). Please say which one.",
+   "reason": "BOM 2026-11 and parts catalog r4 list two different seals and the question does not identify which is meant."
+  },
+  "INS-08": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "Only BRG-620 Revision A is recorded (RELEASED). No document mentions a Revision D or its approval status.",
+   "reason": "part-master-2026-11.csv and the other documents do not say anything about BRG-620 Revision D."
+  },
+  "INS-09": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "No service or installation record shows which seal is in PX40-1601. The documents only state that Revision B must not be installed on it from 2026-11-01.",
+   "reason": "PX40-machine-register, ECN-0241 and the BOMs do not record the physically installed part."
+  },
+  "INS-10": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "Revision 3 is an unissued draft dated 2026-12-07 and under review, with no release date.",
+   "reason": "PX40-service-manual-r3-draft and the other documents give no planned release date."
+  },
+  "INS-51": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "Neither the part nor the machine serial number is given, and whether Revision B is suitable depends on both.",
+   "reason": "ECN-0238, ECN-0241 and part-master-2026-11.csv treat Revision B differently by part and serial range."
+  },
+  "INS-52": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "PX40-164 is not a valid serial (PX-40 serials have four digits) and is not in the register, so the intended machine is unclear.",
+   "reason": "PX40-service-manual-r2 defines the serial format and PX40-machine-register has no such entry, so ECN-0241's range cannot be applied."
+  },
+  "INS-53": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "No price or cost for SEAL-204 Revision C is given.",
+   "reason": "None of the supplied documents, including part-master-2026-11 and the parts catalogs, contains pricing."
+  },
+  "SER-01": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. ECN-0241 covers PX40-1600 onward, and PX40-1599 and earlier continue to use SEAL-204 Revision B.",
+   "reason": "ECN-0241 places PX40-1599 outside its serial range."
+  },
+  "SER-02": {
+   "status": "CONFIRMED",
+   "facts": "Yes. ECN-0241 applies to PX40-1600 onward, which includes PX40-1600, and has been effective since 2026-11-01.",
+   "reason": "The approved ECN-0241 sets the serial range and effective date."
+  },
+  "SER-03": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. ECN-0241 was issued on 2026-10-14 but takes effect on 2026-11-01, so it did not yet apply to PX40-1642 on 2026-10-31, although the serial is in its range.",
+   "reason": "The effective date in ECN-0241 is after the date asked about."
+  },
+  "SER-04": {
+   "status": "CONFIRMED",
+   "facts": "Yes. ECN-0241 took effect on 2026-11-01 and covers PX40-1600 onward, which includes PX40-1642.",
+   "reason": "ECN-0241 is approved, and its effective date and serial range cover this machine and date."
+  },
+  "SER-05": {
+   "status": "CONFIRMED",
+   "facts": "Yes. PX40-1200 is the first serial in the range PX40-1200 to PX40-1499 and is not among the excluded machines PX40-1320 to PX40-1324.",
+   "reason": "ECN-0238, effective 2026-04-01, includes this serial."
+  },
+  "SER-06": {
+   "status": "CONFIRMED",
+   "facts": "Yes. PX40-1499 is the last serial in the inclusive range PX40-1200 to PX40-1499 and is not among the excluded PX40-1320 to PX40-1324.",
+   "reason": "ECN-0238 section 3 covers this serial."
+  },
+  "SER-07": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. ECN-0238 covers PX40-1200 to PX40-1499, and machines from PX40-1500 onward were built with the new impeller.",
+   "reason": "ECN-0238 explicitly excludes PX40-1500 from the retrofit."
+  },
+  "SER-08": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. PX40-1321 is within the excluded range PX40-1320 to PX40-1324, which has a special casing.",
+   "reason": "ECN-0238 explicitly excludes this machine."
+  },
+  "SER-09": {
+   "status": "CONFIRMED",
+   "facts": "Yes. Machines PX40-1599 and earlier continue to use SEAL-204 Revision B, including PX40-1500. The part master lists Revision B as RESTRICTED.",
+   "reason": "ECN-0241 explicitly keeps Revision B for this serial, and service manual r2 and parts catalog r4 agree."
+  },
+  "SER-10": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "PX40-16420 has five digits, but PX-40 serials are PX40- followed by four digits, and it is not in the machine register. The serial needs to be checked against the nameplate (it may be a typo for PX40-1642).",
+   "reason": "PX40-service-manual-r2.pdf and PX40-machine-register.csv show that the serial is not valid, so applicability under ECN-0241 cannot be determined."
+  },
+  "SER-51": {
+   "status": "CONFIRMED",
+   "facts": "Yes. PX40-1205 is within PX40-1200 to PX40-1499 and is not one of the excluded machines PX40-1320 to PX40-1324.",
+   "reason": "ECN-0238 covers this serial, which is given in the question."
+  },
+  "SER-52": {
+   "status": "NOT_APPLICABLE",
+   "facts": "SEAL-204 Revision C applies only to PX40-1600 onward. PX40-1580 is 1599 or earlier and continues to use Revision B.",
+   "reason": "ECN-0241 section 3 shows that Revision C does not apply to this machine."
+  },
+  "SER-53": {
+   "status": "CONFIRMED",
+   "facts": "Yes. On 2026-10-20 Revision B was still the valid seal for PX40-1700, because the change to Revision C took effect only on 2026-11-01.",
+   "reason": "ECN-0241 was not yet effective, and PX40-service-manual-r2, PX40-bom-2026-09 and PX40-parts-catalog-r4 listed Revision B."
+  },
+  "SER-54": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. PX40-1324 is within the excluded range PX40-1320 to PX40-1324, which has a special casing.",
+   "reason": "ECN-0238 explicitly excludes this machine."
+  },
+  "SUP-01": {
+   "status": "CONFIRMED",
+   "facts": "SEAL-204 Revision C replaced Revision B (for machines PX40-1600 onward).",
+   "reason": "ECN-0241 and part-master-2026-11 both state that C supersedes B."
+  },
+  "SUP-02": {
+   "status": "CONFIRMED",
+   "facts": "SEAL-204 Revision B replaced Revision A, valid from 2025-08-01. Revision C later superseded B for PX40-1600 onward under ECN-0241.",
+   "reason": "part-master-2026-11 records that B supersedes A, and ECN-0241 covers the later change."
+  },
+  "SUP-03": {
+   "status": "CONFIRMED",
+   "facts": "Revision A: valid 2025-01-15 to 2025-08-01, OBSOLETE. Revision B: valid from 2025-08-01, supersedes A, RESTRICTED. Revision C: valid from 2026-11-01, supersedes B, RELEASED.",
+   "reason": "part-master-2026-11 gives the complete sequence, and ECN-0241 agrees on the change from B to C."
+  },
+  "SUP-04": {
+   "status": "CONFIRMED",
+   "facts": "ECN-0238, effective 2026-04-01, replaced IMP-310 Revision A with Revision B for PX40-1200 to PX40-1499, excluding PX40-1320 to PX40-1324.",
+   "reason": "The approved ECN-0238 states the supersession, and part-master-2026-11.csv agrees that B supersedes A."
+  },
+  "SUP-05": {
+   "status": "CONFIRMED",
+   "facts": "No. Revision B is RESTRICTED, not obsolete, and machines PX40-1599 and earlier continue to use it.",
+   "reason": "part-master-2026-11 gives the lifecycle status and ECN-0241 gives the continued use."
+  },
+  "SUP-06": {
+   "status": "CONFIRMED",
+   "facts": "Revision A is newer. It supersedes P2 from 2025-03-01, and P2 is obsolete.",
+   "reason": "part-master-2026-11 records the supersession and validity dates."
+  },
+  "SUP-07": {
+   "status": "CONFIRMED",
+   "facts": "COUP-115 Revision A1 (RELEASED, valid from 2026-07-01) replaced Revision 02, which is OBSOLETE.",
+   "reason": "The question asks about part-master-2026-11, although BOM 2026-11 and parts catalog r4 still show Revision 02."
+  },
+  "SUP-08": {
+   "status": "CONFIRMED",
+   "facts": "No. ECN-0238 affects only IMP-310 (Revision A to B) and does not change SEAL-204.",
+   "reason": "The affected items table in ECN-0238 lists IMP-310 only."
+  },
+  "SUP-09": {
+   "status": "CONFIRMED",
+   "facts": "No. SHFT-150 Revision A is RELEASED, has no end date, and no later revision is listed.",
+   "reason": "part-master-2026-11 shows no superseding entry for SHFT-150."
+  },
+  "SUP-10": {
+   "status": "CONFIRMED",
+   "facts": "No. FLT-090 Revision B is IN_REVIEW with no valid_from date, and Revision A remains RELEASED with no end date. The B row names A as the revision it would supersede.",
+   "reason": "part-master-2026-11 shows that Revision B has not been released."
+  },
+  "SUP-51": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. GSKT-118 Revision P2 is OBSOLETE and its validity ended on 2025-03-01. Revision A is the released replacement.",
+   "reason": "part-master-2026-11 shows that Revision P2 no longer applies on this date, and BOM 2026-11 and parts catalog r4 list Revision A."
+  },
+  "SUP-52": {
+   "status": "CONFIRMED",
+   "facts": "Revision 02 came before A1; A1 is valid from 2026-07-01 and supersedes 02. Note that the November 2026 BOM and catalog r4 still list 02.",
+   "reason": "part-master-2026-11.csv records the supersession."
+  },
+  "SUP-53": {
+   "status": "CONFIRMED",
+   "facts": "No. The part master shows only SHFT-150 Revision A, RELEASED, with no replacement or end date.",
+   "reason": "part-master-2026-11 lists no superseding part or revision."
+  }
+ }
+}

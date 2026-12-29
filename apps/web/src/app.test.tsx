@@ -9,7 +9,7 @@ import { asList, isPlanned } from "./pages/ReleaseCheck";
 import { Text } from "./ui";
 
 const ADMIN = { id: "usr_1", name: "A", tenant: "Test", role: "ADMIN", permissions: ["documents:write", "documents:reprocess", "documents:publish",
-  "investigations:create", "reviews:create", "reviews:decide", "reports:create", "comms:draft", "evaluations:run", "discrepancies:plan"] };
+  "investigations:create", "reviews:create", "reviews:decide", "reports:create", "comms:draft", "comms:send", "evaluations:run", "discrepancies:plan"] };
 const VIEWER = { ...ADMIN, role: "VIEWER", permissions: [] };
 const conflict = { id: "cf_1", part_number: "SEAL-204", about: "REVISION", statements: [
   { says: "do not fit B", document: "ECN-0241, Issue 1", authority: "APPROVED_ECN", evidence_ids: ["ev_1"] },
@@ -142,6 +142,42 @@ const read = { id: "run_1", state: "REVIEW_REQUIRED", published: false, created_
   stages: [], findings: [{ code: "X", message: "A row was not read.", severity: "REVIEW", page: 1 }], part_references: [], comparison: null, page_count: 1, claim_count: 0 };
 const document_ = { id: "dv_1", filename: "a.csv", size_bytes: 1, type: "BOM_EXPORT", title: "BOM", version_label: "1", status: "RELEASED", issued_at: "2026-12-01", effective_at: null,
   created_at: "", state: "REVIEW_REQUIRED", published: false, latest_run: read, runs: [read] };
+
+const approved = { id: "rc_1", investigation_id: "inv_1", state: "APPROVED", priority: "HIGH", summary: "Decide the seal.", created_by: "usr_1", created_at: "2026-12-29T10:00:00Z",
+  assignee_id: null, decided_by: "usr_1", decided_at: "2026-12-29T11:00:00Z", reason: "Fit Revision C.", people: { usr_1: "A" } };
+const message = { draft_id: "dr_1", kind: "SLACK_MESSAGE", draft: { message: { blocks: [{ type: "header", text: { text: "Engineering decision: SEAL-204" } },
+  { type: "section", text: { text: "*Decision of 29 Dec 2026*\nFit C &amp; keep &lt;B&gt;" } }] } } };
+
+test("a Slack message is shown first and sent only after a second click", async () => {
+  let delivery: unknown = null;
+  const routes = { "/me": ADMIN, "/reviews": [approved], "/investigations/inv_1": investigation, "/reviews/rc_1/slack-message": message,
+    "/deliveries/slack": { configured: true }, "/drafts/dr_1/delivery": () => delivery };
+  server(routes);
+  show("/reviews#rc_1");
+  await userEvent.click(await screen.findByRole("button", { name: "Draft a Slack message" }));
+  const box = within(await screen.findByRole("region", { name: "Slack message" }));
+  expect(box.getByText("Fit C & keep <B>")).toBeTruthy();
+  await userEvent.click(await box.findByRole("button", { name: "Send to Slack" }));
+  expect(sent.map((s) => s.path)).toEqual(["/reviews/rc_1/slack-message"]); // only asked so far
+  delivery = { state: "UNKNOWN", error: "Slack did not answer in time.", started_at: "2026-12-29T11:05:00Z" };
+  await userEvent.click(box.getByRole("button", { name: "Yes, send it" }));
+  expect(await box.findByText(/not known whether this arrived/)).toBeTruthy();
+  delivery = { state: "SENT", error: null, started_at: "2026-12-29T11:06:00Z" };
+  await userEvent.click(box.getByRole("button", { name: "Send again" }));
+  await userEvent.click(box.getByRole("button", { name: "Yes, send it" }));
+  expect(await box.findByText(/Sent to Slack/)).toBeTruthy();
+  expect(box.queryByRole("button")).toBeNull();
+  expect(sent.slice(1).map((s) => s.body)).toEqual([{ again: false }, { again: true }]);
+});
+
+test("without Slack the message can only be copied", async () => {
+  server({ "/me": ADMIN, "/reviews": [approved], "/investigations/inv_1": investigation, "/reviews/rc_1/slack-message": message,
+    "/deliveries/slack": { configured: false }, "/drafts/dr_1/delivery": () => new Response("null") });
+  show("/reviews#rc_1");
+  await userEvent.click(await screen.findByRole("button", { name: "Draft a Slack message" }));
+  expect(await screen.findByText(/Slack is not set up/)).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Send to Slack" })).toBeNull();
+});
 
 test("a document with findings needs a reason, and a refusal lists the problems", async () => {
   server({ "/me": ADMIN, "/documents/dv_1": document_, "/documents/dv_1/history": [], "/documents/dv_1/publish": () =>

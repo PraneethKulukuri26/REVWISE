@@ -1,0 +1,63 @@
+# A demo on a public address: HTTPS, virus scan, a real database password and a daily limit. See docs/deployment.md.
+#
+#   docker compose --env-file .env.public -f infra/docker-compose.yml -f infra/docker-compose.public.yml \
+#     --profile app up -d --build --wait
+#
+# Only the ports 80 and 443 can be reached from outside. The MCP server is left out.
+
+x-database: &database
+  DATABASE_URL: postgresql+psycopg://revwise:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/revwise
+
+services:
+  postgres:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+
+  setup:
+    environment: *database
+
+  api:
+    ports: !reset []
+    command: ["uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
+    environment:
+      <<: *database
+      CLAMAV_ADDRESS: clamav:3310
+      MAX_QUESTIONS_PER_DAY: ${MAX_QUESTIONS_PER_DAY:-40}
+      APP_URL: https://${DOMAIN:?Set DOMAIN}
+    depends_on:
+      clamav:
+        condition: service_healthy
+
+  worker: # the only service that gets the model key
+    environment: *database
+    env_file: !override
+      - path: ../.env.public
+
+  mcp:
+    profiles: !override [mcp]
+
+  clamav: # needs about 1.5 GB of memory and updates its signatures by itself
+    image: clamav/clamav:stable
+    profiles: [app]
+    restart: unless-stopped
+    volumes: ["revwise-clamav:/var/lib/clamav"]
+
+  caddy:
+    image: caddy:2
+    profiles: [app]
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - revwise-caddy:/data
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  revwise-clamav:
+  revwise-caddy:

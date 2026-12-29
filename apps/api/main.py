@@ -11,6 +11,7 @@ from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session
 
 from apps.api.auth import signed_in
+from apps.api.deliveries import router as deliveries_router
 from apps.api.discrepancies import router as discrepancies_router
 from apps.api.documents import router as documents_router
 from apps.api.errors import ApiError
@@ -67,6 +68,7 @@ def create_app(
     app.include_router(investigations_router)
     app.include_router(evaluations_router)
     app.include_router(discrepancies_router)
+    app.include_router(deliveries_router)
 
     @app.exception_handler(ApiError)
     async def api_error(request: Request, error: ApiError) -> JSONResponse:

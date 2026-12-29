@@ -24,6 +24,10 @@ dependencies = [
     "uvicorn>=0.32",
 ]
 
+[project.optional-dependencies]
+# Only for MODEL_PROVIDER=claude-agent-sdk. It brings the Claude Code program with it, about 160 MB.
+agent-sdk = ["claude-agent-sdk>=0.2.205"]
+
 [dependency-groups]
 dev = [
     "httpx>=0.28",

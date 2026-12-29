@@ -4,7 +4,10 @@ name: revwise
 
 x-app: &app
   image: revwise:local
-  build: ..
+  build:
+    context: ..
+    args:
+      EXTRAS: ${EXTRAS:-}
   profiles: [app]
   restart: unless-stopped
   environment: &environment
@@ -53,6 +56,11 @@ services:
   api: # also serves the web interface
     <<: *app
     ports: ["127.0.0.1:${APP_PORT:-8000}:8000"]
+    environment:
+      <<: *environment
+      # Read from the shell, or from a file given with: docker compose --env-file .env
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      APP_URL: ${APP_URL:-}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"]
       interval: 5s

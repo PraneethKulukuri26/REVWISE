@@ -3,7 +3,14 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from packages.contracts.enums import AnswerStatus, DraftKind, InvestigationState, Priority, ReviewState
+from packages.contracts.enums import (
+    AnswerStatus,
+    DeliveryState,
+    DraftKind,
+    InvestigationState,
+    Priority,
+    ReviewState,
+)
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
 Reason = Annotated[str, StringConstraints(strip_whitespace=True, min_length=5, max_length=1000)]
@@ -133,6 +140,16 @@ class Decision(_Request):
 
 class NotificationRequest(_Request):
     audience_context: Annotated[str, StringConstraints(max_length=300)] | None = None
+
+
+class DeliveryRequest(_Request):
+    again: bool = False  # the caller has looked and the earlier message did not arrive
+
+
+class Delivery(BaseModel):
+    state: DeliveryState
+    error: str | None
+    started_at: datetime
 
 
 class DraftResult(BaseModel):

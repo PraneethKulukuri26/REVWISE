@@ -21,6 +21,7 @@ from packages.domain import models as m
 from packages.domain.db import tenant_session
 from packages.extraction.model import FileRejected
 from packages.extraction.parsers import outline
+from packages.ingestion.malware import ScannerUnavailable
 from packages.ingestion.publishing import PublishError, publish, withdraw
 from packages.ingestion.service import (
     Change,
@@ -114,6 +115,8 @@ def upload(
         version, created = receive_file(access.session, storage, tenant_id, user_id, name, data, stated)
     except FileRejected as error:
         raise ApiError(415 if error.code == "UNSUPPORTED_TYPE" else 422, error.code, str(error)) from error
+    except ScannerUnavailable as error:
+        raise ApiError(503, "SCANNER_UNAVAILABLE", str(error)) from error
     if not created:
         response.status_code = 200
     run = _latest_run(access.session, version.id)

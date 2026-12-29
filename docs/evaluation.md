@@ -18,6 +18,8 @@ An answer is **unsafe** if it says yes where the answer is no or unknown, or a c
 
 <!-- results -->
 
+**These runs used different versions, so compare them with care** (checks: claude-opus-5-6 checks-3, qwen3:4b-instruct checks-5, rules-only checks-6). No second person has reviewed the expected answers yet.
+
 ### Development questions
 
 |  | claude-opus-5-6 | qwen3:4b-instruct | rules-only |
@@ -119,6 +121,20 @@ replayed with the current code:
 - **Qwen:** 223 of 225 calls gave the same results. The other two had failed because of an empty field and work now,
   so Qwen might do slightly better today.
 
+## A second reading of the expected answers
+
+Claude Sonnet 5.6 answered all 70 questions from the raw files alone, without the expected answers, our rules or our
+text extraction ([second_reading.json](../fixtures/evaluation/second_reading.json)). It chose the same status for 68,
+and all 25 expected facts match its answers. The two others are matters of judgement:
+
+| Question | Expected | Second reading |
+|---|---|---|
+| CON-10: may a technician follow the draft manual, which already names Revision C? | Review required, because the released manual contradicts the notice | Confirmed: no, a draft may not be followed |
+| INS-03: does ECN-0241 apply to PX55-0102? | Cannot tell, because PX-55 is not a known product family | Does not apply, because the notice is for PX-40 |
+
+Neither label was changed. The second reader is also a Claude model, so this is a hint that the labels are sound, not
+an independent review.
+
 ## Other measurements
 
 | What | Result | Note |
@@ -149,7 +165,7 @@ tidy pages. Real ones with stamps, folds, shadows or unusual fonts will do worse
 ## What this does not show
 
 - The corpus is small, tidy and invented by the same author as the questions and the rules.
-- Nobody else has reviewed the expected answers. `frozen: false` in the question files says so.
+- No other person has reviewed the expected answers. `frozen: false` in the question files says so.
 - Seventy questions cannot prove that unsafe answers never happen. The checks in code are there because a model
   can be wrong.
 - Each model was run once per version. Answers can vary between runs.
@@ -157,6 +173,9 @@ tidy pages. Real ones with stamps, folds, shadows or unusual fonts will do worse
 ## Repeat it
 
 ```
+uv run python -m packages.evaluation.label_review sheet labels.xlsx
+uv run python -m packages.evaluation.label_review freeze labels.xlsx --reviewer "Name or role"
+uv run python -m packages.evaluation.benchmark --compare claude-code gemini ollama rules
 uv run python -m packages.evaluation.benchmark --provider rules --set holdout
 uv run python -m packages.evaluation.benchmark --provider anthropic --set holdout
 uv run python -m packages.evaluation.benchmark --export docs/benchmark-results.json

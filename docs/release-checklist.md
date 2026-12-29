@@ -14,7 +14,7 @@ checked on 29 December 2026 against the code and tests, twice. The drawings in b
 | PX40-1642 gives "review required", with the ECN and the old manual as evidence | Benchmark, `test_agent.py`, browser demo |
 | That question uses at least three tool calls, and the steps are shown | Browser demo, with Claude and with the rules. **Gemini 3.5 Flash-Lite needed only two** in one try, with the right answer |
 | An independent MCP client can find and use the tools | `tests/integration/test_mcp.py` |
-| Nothing is sent, and drafts need an approved review | There is no function that sends; `test_investigations_api.py` |
+| Nothing is sent without a person, and drafts need an approved review | Only an administrator can send a Slack message, once (D58); `test_deliveries.py` |
 | Every finding leads to a valid source | All 680 findings in the stored benchmark answers |
 | Other tenants' documents, evidence, questions and reviews are out of reach | `test_api_safety.py`, `test_mcp.py`, `test_investigations_api.py` |
 | Logs contain no question, serial, token or key | `test_the_log_names_the_work_but_not_its_contents` |
@@ -27,16 +27,19 @@ checked on 29 December 2026 against the code and tests, twice. The drawings in b
 | Disagreements are found without a question, and close only when the documents agree (goes beyond both documents) | `test_discrepancies.py`, tried in a browser |
 | A change notice can be checked before its release, without changing anything (goes beyond both documents) | `test_release_check.py`, tried in a browser |
 | A failed or unclear question can be asked again or completed without typing it again | `app.test.tsx` |
+| Another language model, reading only the raw files, gives the same status for 68 of 70 questions and the same facts for all 25 that state one | `second_reading.json`; the two others are marked for the reviewer |
+| HTTPS, redirect and hidden developer pages | Tried with Caddy in front of the running application |
 | Benchmark values come from real runs and name their versions | Stored per run; [benchmark-results.json](benchmark-results.json) |
 | Limits are stated | [README](../README.md), [evaluation.md](evaluation.md) |
 
 ## Open before publishing
 
-- [ ] A second person reviews the expected answers, then `frozen: true` is set in both question files.
+- [ ] A second person reviews the expected answers with `packages.evaluation.label_review` (D57).
 - [ ] Decide on the licence of PyMuPDF (AGPL or commercial).
 - [ ] Watch the recording in `docs/demo` once in full. It does not show scans, corrections or Gemini.
-- [ ] Put a demo online, if it should be more than a local one. The report speaks of a deployed prototype.
-- [ ] Run all models on one frozen version. The stored runs used different versions of the checks, and Gemini has none.
+- [ ] Send one message to a real Slack channel. So far this was only tested against a stand-in.
+- [ ] Put a demo online as described in [deployment.md](deployment.md).
+- [ ] Run all models on one frozen version: `packages.evaluation.benchmark --compare claude-code gemini ollama rules`.
 - [ ] Check Pillow again for a fixed version (CVE-2026-137940).
 
 ## Not built, or built differently
@@ -56,8 +59,8 @@ checked on 29 December 2026 against the code and tests, twice. The drawings in b
 | MCP resources besides tools | Tools only |
 | Settings for the log level and the agent's limits | Fixed in the code (8 turns, 12 tool calls) |
 | Product variants and site-specific setups | **Not built.** The sample data has none |
-| Virus scan, identity provider, TLS | **Not built.** Needed before real data or a public address. Scripts and macros are refused |
-| Claude Agent SDK | One loop of our own, so that all models work under the same conditions (D30) |
+| Virus scan, identity provider, TLS | Virus scan and TLS come with the public setup ([deployment.md](deployment.md)). An identity provider is **not built** (D60) |
+| Claude Agent SDK | Available with `MODEL_PROVIDER=claude-agent-sdk` (D56). The default is one loop of our own for all models (D30) |
 | MinIO | Files on a local volume behind one replaceable class (D21) |
 | HNSW index | Exact search, which cannot lose results to the tenant filter (D27) |
 | Separate test folders for contract, security and evaluation | The same kinds of tests, in `tests/unit` and `tests/integration` |

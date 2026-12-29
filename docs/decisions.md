@@ -128,7 +128,8 @@ chose to mention. If a document was published in spite of open findings, answers
 
 **D30. One loop of our own for every model.** The guide suggests the Claude Agent SDK, but it runs its own loop,
 which would make Claude and Qwen run under different conditions. Here all models use the same instructions,
-tools, limits and checks. The agent calls its tools through a real MCP client and server.
+tools, limits and checks. The agent calls its tools through a real MCP client and server. Since D56, the SDK can be
+chosen as well.
 
 **D31. The agent gets fewer tools than the MCP server offers.** It can read and open a pending review. It cannot
 draft reports or notifications, and nothing in the system can send anything.
@@ -144,6 +145,7 @@ a part, because the guide has no other tool for those questions.
 | `gemini` | Google Gemini through its API. Default model: Gemini 3.8 Flash, which also works with a free key |
 | `ollama` | A local model such as Qwen |
 | `rules` | No language model: only questions that name a part, notice or procedure. The default without a key |
+| `claude-agent-sdk` | Claude through the Claude Agent SDK, with an API key (D56) |
 | `claude-code` | The Claude Code program and its own sign-in, for the signed-in person's local testing. Never chosen automatically |
 
 If nothing is chosen, a Claude key comes first, then a Gemini key, then the rules. A model never takes over for
@@ -268,10 +270,42 @@ would no longer be right if it were released exactly as written.
 - "All documents already fit" means that no document contradicts the notice. A document that does not mention the
   part cannot be found this way.
 
+**D56. The Claude Agent SDK as a second way to run Claude.** The SDK runs the conversation; REVWISE keeps control.
+- Every call goes through an MCP server into the same code as for the other models. Limits, refusals, stored steps and
+  the checks of the answer are therefore identical. If the SDK stops without an accepted answer, the rules answer.
+- The program behind the SDK has none of its own tools, so it cannot read files, run commands or go online by itself.
+  It works in an empty folder, loads no personal settings, and other keys and the database address are blanked.
+- It needs an API key and then uses a home folder of its own. `CLAUDE_AGENT_OWN_SIGN_IN=1` uses the sign-in of the
+  person at the computer instead, for their own testing only: Anthropic does not allow that in products.
+- It is optional (`uv sync --extra agent-sdk`), because it adds about 160 MB. The own loop stays the default.
+- One difference remains: the time limit for a single model reply applies only to our own loop. The limit for the
+  whole investigation applies to both.
+
+**D57. Expected answers are reviewed by a person and then sealed.** The reviewer answers from the files first and sees
+the expected answers only afterwards. Freezing needs a "yes" for all 70 and stores a checksum. If a label changes later,
+loading the set fails until it is reviewed again. A second reading by a language model marks questions for a closer
+look. It never changes a label and does not count as the review.
+
+**D58. One message channel, and only a person can use it.** Until now nothing could be sent. For Slack this is relaxed
+as little as possible:
+- There is a message only for an approved review case, and it is stored before anyone can send it.
+- Only an administrator can send it, after seeing the exact text. The agent and the MCP server cannot reach it.
+- It goes to the one address the operator set, and only if that is one of Slack's own.
+- A draft is sent once. If Slack did not answer clearly, REVWISE says so and asks to look in the channel first.
+- Text from documents cannot call people or channels.
+
+**D59. Uploads are refused if the virus scanner is down.** Without `CLAMAV_ADDRESS` there is no scan, which is fine for
+local work. Once it is set, no answer means no upload.
+
+**D60. Personal, expiring access tokens for a controlled demo.** They are random, stored only as a hash, and can be
+revoked. Single sign-on needs a choice of provider and is left for real use.
+
 ## Known and accepted
 
 - **Pillow CVE-2026-137940.** No fixed version existed on 29 December 2026. Pillow is installed only because the
-  search model's library needs it. REVWISE never opens an image with it: pages are rendered by PyMuPDF.
+  search model's library needs it. REVWISE never opens an image with it: pages are rendered by PyMuPDF. The error is in
+  `ImageMath`, which is not used. It was the only known problem in 81 Python packages, and there was none in the web
+  packages.
 
 ## Proposed for later
 

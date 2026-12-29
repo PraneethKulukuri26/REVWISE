@@ -13,7 +13,7 @@ from packages.access import Caller
 from packages.agent.answer import Asked
 from packages.agent.loop import READ_TOOLS, Limits, investigate
 from packages.agent.prompt import opening
-from packages.agent.provider import ModelProblem
+from packages.agent.provider import AgentRun, ModelProblem, ToolCall, Usage
 from packages.agent.rules_only import RulesOnlyProvider
 from packages.contracts.enums import Role
 from packages.contracts.evaluation import HOLDOUT_PATH, GoldSet, load_gold_set
@@ -408,6 +408,55 @@ def test_a_model_in_a_loop_is_stopped(ask):
 def test_a_repeated_call_is_not_run_again(ask):
     _, trace = ask(ScriptedModel([SEAL], [SEAL], [answer("REVIEW_REQUIRED")]))
     assert "already made" in trace[1].envelope["note"]
+
+
+class OwnLoop:
+    """Stands in for an agent that runs its own loop, such as the Claude Agent SDK."""
+
+    name = "own-loop"
+
+    def __init__(self, *calls, end=None):
+        self.calls, self.end, self.results, self.stopped = calls, end, [], []
+
+    async def investigate(self, system, opening, tools, handle, max_turns):
+        self.offered = [t.name for t in tools]
+        for i, (name, arguments) in enumerate(self.calls):
+            seen = [json.loads(r.content) for r in self.results if r.content.startswith("{")]
+            arguments = arguments(seen) if callable(arguments) else arguments
+            result, stop = await handle(ToolCall(f"c{i}", name, arguments))
+            self.results.append(result)
+            self.stopped.append(stop)
+        if self.end:
+            raise self.end
+        return AgentRun("own-1", Usage(7, 3))
+
+
+def test_an_agent_with_its_own_loop_meets_the_same_checks(ask):
+    careless = answer("CONFIRMED")
+    model = OwnLoop(SEAL, ("format_disk", {}), careless, answer("REVIEW_REQUIRED"), SEARCH)
+    outcome, trace = ask(model)
+    assert model.offered == [*READ_TOOLS, "create_engineering_review", "submit_answer"]
+    assert (outcome.answer["status"], outcome.answer["answered_by"]) == ("REVIEW_REQUIRED", "own-loop")
+    assert (outcome.model_id, outcome.usage.input_tokens) == ("own-1", 7)
+    assert [r.is_error for r in model.results] == [False, True, True, False, True]
+    assert model.stopped == [False, False, False, True, True]
+    assert len(trace) == 2 and len(outcome.rejections) == 1  # nothing runs after the answer
+
+
+def test_an_agent_with_its_own_loop_cannot_exceed_the_limits(ask):
+    searches = [("search_engineering_evidence", {"query": f"seal {i}"}) for i in range(5)]
+    model = OwnLoop(SEAL, *searches)
+    outcome, trace = ask(model, tool_calls=3)
+    assert len(trace) == 3 and "No tool calls are left" in model.results[-1].content
+    assert (outcome.answer["status"], outcome.answer["answered_by"]) == ("REVIEW_REQUIRED", "rules")
+
+
+def test_an_accepted_answer_survives_a_crash_of_the_agent(ask):
+    crash = ModelProblem("MODEL_UNAVAILABLE", "gone")
+    outcome, _ = ask(OwnLoop(SEAL, answer("REVIEW_REQUIRED"), end=crash))
+    assert outcome.answer["status"] == "REVIEW_REQUIRED" and outcome.error_code is None
+    outcome, _ = ask(OwnLoop(SEAL, end=crash))
+    assert (outcome.answer, outcome.error_code) == (None, "MODEL_UNAVAILABLE")
 
 
 def test_a_model_that_only_talks_gets_the_rules_answer(ask):

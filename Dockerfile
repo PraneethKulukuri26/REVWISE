@@ -12,7 +12,9 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never UV_LI
 WORKDIR /app
 RUN pip install --no-cache-dir uv==0.14.0
 COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-dev --no-cache
+# "--extra agent-sdk" adds the Claude Agent SDK (about 160 MB) for MODEL_PROVIDER=claude-agent-sdk.
+ARG EXTRAS=""
+RUN uv sync --locked --no-dev --no-cache $EXTRAS
 COPY alembic.ini ./
 COPY migrations/ migrations/
 COPY fixtures/ fixtures/

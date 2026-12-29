@@ -9,8 +9,7 @@
 | `uv run python -m packages.mcp_server.main` | `http://127.0.0.1:8100/mcp` |
 
 With Docker, `docker compose -f infra/docker-compose.yml --profile app up -d --build --wait` starts all of them.
-All ports are bound to this machine only. For a hosted demo, put a reverse proxy with TLS in front, change the
-database password, and set `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` as a secret of the platform.
+All ports are bound to this machine only. For a public address, see [deployment.md](deployment.md).
 
 ## Settings
 
@@ -23,6 +22,7 @@ Set them in the environment or in `.env`. All are optional; `.env.example` lists
 | Update the tables after pulling changes | `uv run python -m apps.setup` |
 | Reset the demo tenant | `uv run python -m packages.domain.seed_demo`, then `uv run python -m packages.retrieval.index` |
 | Create an access token | `uv run python -m packages.domain.create_token --tenant tn_hydraflow --role ADMIN` |
+| See who has access, or take it away | `uv run python -m packages.domain.tokens list`, then `... revoke MEMBERSHIP_ID` |
 | Rebuild search, for example after changing the model | `uv run python -m packages.retrieval.index` |
 | Run the benchmark | `uv run python -m packages.evaluation.benchmark --provider rules` |
 | Continue an interrupted benchmark | the same with `--resume RUN_ID` |

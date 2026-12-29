@@ -17,6 +17,7 @@ from sqlalchemy import Engine, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from packages import config
 from packages.access import Caller
 from packages.contracts.enums import (
     AnswerStatus,
@@ -30,6 +31,7 @@ from packages.contracts.enums import (
 from packages.domain import models as m
 from packages.domain.db import tenant_session
 from packages.domain.facts_loader import load_facts
+from packages.integrations import slack
 from packages.retrieval.embedding import Embedder
 from packages.retrieval.search import search
 from packages.rules import RULE_SET_VERSION
@@ -616,12 +618,7 @@ def draft_dealer_notification(
 ) -> dict[str, Any]:
     """Only for an approved review. There is no way to send it from here."""
     with ctx.session("comms:draft") as session:
-        case = session.scalar(select(m.ReviewCase).where(m.ReviewCase.id == review_case_id))
-        if case is None or ctx.investigation_id not in (None, case.investigation_id):
-            raise ToolProblem("NOT_FOUND", "The review case was not found.")
-        if case.state != ReviewState.APPROVED:
-            raise ToolProblem("FORBIDDEN", "The review case has not been approved.")
-        i = session.scalars(select(m.Investigation).where(m.Investigation.id == case.investigation_id)).one()
+        case, i = _approved(ctx, session, review_case_id)
         body = {
             "notice": "DRAFT - NOT SENT. Check and send it through your own channels.",
             "audience": audience_context,
@@ -632,6 +629,38 @@ def draft_dealer_notification(
             "documents": sorted({e["document"] for e in (i.answer or {}).get("evidence", ())}),
         }
         return _save_draft(ctx, session, DraftKind.DEALER_NOTIFICATION, i.id, case.id, body)
+
+
+def draft_slack_message(ctx: ToolContext, review_case_id: str) -> dict[str, Any]:
+    """Word a Slack message about an approved decision and what the change touches. This does not send it."""
+    with ctx.session("comms:draft") as session:
+        case, i = _approved(ctx, session, review_case_id)
+        events = session.scalars(
+            select(m.ToolEvent).where(m.ToolEvent.investigation_id == i.id).order_by(m.ToolEvent.position)
+        ).all()
+        address = config.app_url()
+        body = {
+            "notice": "NOT SENT YET. Check the text before you send it.",
+            "message": slack.message(
+                question=i.question,
+                decision=case.reason,
+                decided_at=case.decided_at,
+                conflicts=(i.answer or {}).get("conflicts", ()),
+                affected=_affected(ctx, session, i, events) if i.answer else (),
+                link=f"{address}/reviews#{case.id}" if address else None,
+            ),
+        }
+        return _save_draft(ctx, session, DraftKind.SLACK_MESSAGE, i.id, case.id, body)
+
+
+def _approved(ctx: ToolContext, session: Session, id: str) -> tuple[m.ReviewCase, m.Investigation]:
+    case = session.scalar(select(m.ReviewCase).where(m.ReviewCase.id == id))
+    if case is None or ctx.investigation_id not in (None, case.investigation_id):
+        raise ToolProblem("NOT_FOUND", "The review case was not found.")
+    if case.state != ReviewState.APPROVED:
+        raise ToolProblem("FORBIDDEN", "The review case has not been approved.")
+    i = session.scalars(select(m.Investigation).where(m.Investigation.id == case.investigation_id)).one()
+    return case, i
 
 
 def _save_draft(

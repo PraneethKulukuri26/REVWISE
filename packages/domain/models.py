@@ -27,6 +27,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from packages.contracts.enums import (
     BenchmarkState,
+    DeliveryState,
     DocumentType,
     DraftKind,
     ExtractionMethod,
@@ -354,7 +355,7 @@ class ReviewCase(TenantOwned):
 
 
 class Draft(TenantOwned):
-    """An impact report or a dealer notification. Nothing in this system can send one."""
+    """An impact report, a dealer notification or a Slack message. Never changed once it is stored."""
 
     __tablename__ = "drafts"
     __table_args__ = (
@@ -368,6 +369,23 @@ class Draft(TenantOwned):
     body: Mapped[dict[str, Any]]
     created_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class Delivery(TenantOwned):
+    """A Slack message on its way or delivered. One per draft, so that nothing is sent twice by accident."""
+
+    __tablename__ = "deliveries"
+    __table_args__ = (
+        _fk("draft_id", "drafts"),
+        UniqueConstraint("tenant_id", "draft_id"),
+        _one_of("state", DeliveryState),
+    )
+    draft_id: Mapped[str]
+    state: Mapped[str]
+    error: Mapped[str | None]
+    sent_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    started_at: Mapped[datetime]
+    finished_at: Mapped[datetime | None]
 
 
 class Discrepancy(TenantOwned):

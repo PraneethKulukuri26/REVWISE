@@ -46,10 +46,10 @@ from packages.tools.service import ToolContext
 
 log = logging.getLogger(__name__)
 TENANT = "tn_benchmark"
-PROVIDERS = ("rules", "ollama", "anthropic", "gemini", "claude-code")
+PROVIDERS = ("rules", "ollama", "anthropic", "gemini", "claude-agent-sdk", "claude-code")
 # The same work limits for every model. Only the waiting time differs, because a local model is slower.
 LIMITS = {"ollama": Limits(model_seconds=600, total_seconds=1800)}
-WORKERS = {"rules": 4, "ollama": 1, "anthropic": 5, "gemini": 2, "claude-code": 5}
+WORKERS = {"rules": 4, "ollama": 1, "anthropic": 5, "gemini": 2, "claude-agent-sdk": 3, "claude-code": 5}
 
 
 def versions(embedder: Embedder | None, gold_set: str = "development") -> dict[str, Any]:
@@ -228,7 +228,7 @@ def next_queued(engine: Engine) -> tuple[str, str] | None:
 
 def export(engine: Engine, tenant_id: str) -> dict[str, Any]:
     """The latest finished run per model and question set, without anything that identifies a user."""
-    found: dict[tuple[str, str], dict[str, Any]] = {}
+    found: dict[tuple[str, str, str], dict[str, Any]] = {}
     with tenant_session(engine, tenant_id) as session:
         for run in session.scalars(
             select(m.BenchmarkRun)
@@ -240,7 +240,7 @@ def export(engine: Engine, tenant_id: str) -> dict[str, Any]:
                 .where(m.BenchmarkResult.run_id == run.id)
                 .order_by(m.BenchmarkResult.case_id)
             )
-            found[run.model, run.versions.get("purpose", "development")] = {
+            found[run.provider, run.model, run.versions.get("purpose", "development")] = {
                 "model": run.model,
                 "provider": run.provider,
                 "finished_at": run.finished_at.isoformat(),
@@ -265,6 +265,11 @@ def export(engine: Engine, tenant_id: str) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--provider", choices=PROVIDERS, default="rules")
+    parser.add_argument(
+        "--compare", nargs="+", choices=PROVIDERS, metavar="PROVIDER",
+        help="run both question sets for each of these, one after the other, on the current version",
+    )  # fmt: skip
+    parser.add_argument("--unreviewed", action="store_true", help="compare without reviewed answers")
     parser.add_argument("--set", choices=sorted(GOLD_SETS), default="development", dest="gold_set")
     parser.add_argument("--workers", type=int)
     parser.add_argument("--tenant", default="tn_hydraflow", help="the tenant that will see the results")
@@ -278,16 +283,27 @@ def main() -> None:
         text = json.dumps(export(engine, args.tenant), indent=1, ensure_ascii=False)
         Path(args.export).write_text(text + "\n", encoding="utf-8", newline="\n")
         return
-    run_id = args.resume
+    if args.compare:
+        if not args.unreviewed and not all(load_gold_set(p).frozen for p in GOLD_SETS.values()):
+            parser.error("The expected answers are not reviewed. See packages/evaluation/label_review.py.")
+        for provider in args.compare:
+            for gold_set in GOLD_SETS:
+                _run(engine, embedder, args.tenant, provider, gold_set, args.workers)
+        return
+    _run(engine, embedder, args.tenant, args.provider, args.gold_set, args.workers, args.resume)
+
+
+def _run(
+    engine: Engine, embedder: Embedder, tenant: str, provider: str, gold_set: str, workers: int | None,
+    run_id: str | None = None,
+) -> None:  # fmt: skip
     if run_id is None:
-        with tenant_session(engine, args.tenant) as session:
-            run_id = queue_run(
-                session, args.tenant, args.provider, embedder, BenchmarkState.RUNNING, args.gold_set
-            ).id
-    print("run", run_id)
-    run_benchmark(engine, Storage(storage_dir()), embedder, args.tenant, run_id, args.workers)
-    with tenant_session(engine, args.tenant) as session:
-        run = session.get_one(m.BenchmarkRun, (args.tenant, run_id))
+        with tenant_session(engine, tenant) as session:
+            run_id = queue_run(session, tenant, provider, embedder, BenchmarkState.RUNNING, gold_set).id
+    print("run", run_id, provider, gold_set, flush=True)
+    run_benchmark(engine, Storage(storage_dir()), embedder, tenant, run_id, workers)
+    with tenant_session(engine, tenant) as session:
+        run = session.get_one(m.BenchmarkRun, (tenant, run_id))
         print(run.state, run.error_message or json.dumps(run.metrics, indent=1))
 
 

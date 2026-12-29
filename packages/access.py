@@ -20,7 +20,7 @@ _WORK = _VIEW | {
     "documents:write", "documents:reprocess", "investigations:create", "reports:create", "reviews:create",
     "discrepancies:plan",
 }  # fmt: skip
-_DECIDE = _WORK | {"documents:publish", "reviews:decide", "comms:draft", "evaluations:run"}
+_DECIDE = _WORK | {"documents:publish", "reviews:decide", "comms:draft", "comms:send", "evaluations:run"}
 PERMISSIONS = {Role.VIEWER: _VIEW, Role.ENGINEER: _WORK, Role.ADMIN: _DECIDE}
 
 

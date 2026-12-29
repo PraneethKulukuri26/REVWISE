@@ -29,6 +29,7 @@ Defined in `packages/domain/models.py`.
 | Machines | `machines` |
 | Service | `procedures` → `procedure_steps` → `procedure_part_links` |
 | Investigations | `investigations` → `tool_events`, `review_cases`, `drafts` |
+| Sent messages | `deliveries`: one per Slack draft, with its outcome |
 | Disagreements | `discrepancies`: one per part and topic, open until the documents agree |
 | Benchmark | `benchmark_runs` → `benchmark_results` |
 

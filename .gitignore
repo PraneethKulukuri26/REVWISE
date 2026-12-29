@@ -1,4 +1,5 @@
 .env
+.env.public
 .venv/
 __pycache__/
 .pytest_cache/

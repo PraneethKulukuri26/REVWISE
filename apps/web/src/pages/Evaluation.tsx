@@ -4,7 +4,7 @@ import { type BenchmarkCase, type BenchmarkDetail, type BenchmarkRun, type Share
 import { Badge, Button, Card, Empty, Field, Loaded, PageTitle, Problem, Text, field, label, useAction, useLoad, when, words } from "../ui";
 
 const PROVIDERS: Record<string, string> = {
-  rules: "Rules only, no language model", ollama: "Local model", anthropic: "Claude API", gemini: "Gemini API", "claude-code": "Claude Code",
+  rules: "Rules only, no language model", ollama: "Local model", anthropic: "Claude API", gemini: "Gemini API", "claude-agent-sdk": "Claude Agent SDK", "claude-code": "Claude Code",
 };
 const SETS: Record<string, string> = { development: "50 development cases", holdout: "20 holdout cases" };
 const isBusy = (r: BenchmarkRun) => r.state === "QUEUED" || r.state === "RUNNING";
@@ -63,9 +63,9 @@ function Start({ busy: running, reload }: { busy: boolean; reload: () => void })
       <summary className="cursor-pointer font-medium">Run the benchmark</summary>
       <div className="mt-4 space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field name="Model" hint={provider === "anthropic" || provider === "gemini" ? "This is billed to the configured API key" : provider === "ollama" ? "This can take hours on a small graphics card" : undefined}>
+          <Field name="Model" hint={["anthropic", "gemini", "claude-agent-sdk"].includes(provider) ? "This is billed to the configured API key" : provider === "ollama" ? "This can take hours on a small graphics card" : undefined}>
             <select className={field} value={provider} onChange={(e) => setProvider(e.target.value)}>
-              {["rules", "ollama", "anthropic", "gemini"].map((p) => <option key={p} value={p}>{PROVIDERS[p]}</option>)}
+              {["rules", "ollama", "anthropic", "claude-agent-sdk", "gemini"].map((p) => <option key={p} value={p}>{PROVIDERS[p]}</option>)}
             </select>
           </Field>
           <Field name="Questions">

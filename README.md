@@ -7,7 +7,11 @@ disagree instead of picking a side.
 
 ![An answer that requires review, with the sources that disagree](docs/demo/1-answer.png)
 
-[Watch the demo](docs/demo/revwise-demo.webm) (two minutes, recorded from the running application).
+[Watch the demo](docs/demo/revwise-demo.webm) (three minutes, recorded from the running application).
+
+| Finds disagreements before anyone asks | Shows what a planned change would break | Turns an approved decision into a Slack message |
+|---|---|---|
+| ![List of disagreements](docs/demo/7-disagreements.png) | ![Documents to update before a release](docs/demo/9-before-release.png) | ![A Slack message to check before sending](docs/demo/8-slack.png) |
 
 This is an independent portfolio project. All companies, parts, machines and documents in it are fictional. It is
 not affiliated with Metadome, and it is not a source of repair instructions.
@@ -20,7 +24,8 @@ not affiliated with Metadome, and it is not a source of repair instructions.
 - Serial ranges, dates, revisions and conflicts are evaluated by ordinary, tested code.
 - Every answer is checked before anyone sees it. It may be more cautious than the rules, never less, and it must
   cite evidence that really exists.
-- Where documents disagree, an administrator decides. Nothing in the system can approve or send anything itself.
+- Where documents disagree, an administrator decides. The agent cannot approve or send anything. An approved decision
+  can become a Slack message, which an administrator checks and sends.
 
 More in [docs/architecture.md](docs/architecture.md); the reasons are in [docs/decisions.md](docs/decisions.md).
 
@@ -33,6 +38,8 @@ More in [docs/architecture.md](docs/architecture.md); the reasons are in [docs/d
 | claude-opus-5-6 | 50 of 50 | 20 of 20 | 0 | 13.3 s |
 | qwen3:4b-instruct | 31 of 50 | 14 of 20 | 1 | 112.0 s |
 | rules-only | 29 of 50 | 8 of 20 | 0 | 0.3 s |
+
+**These runs used different versions, so compare them with care** (checks: claude-opus-5-6 checks-3, qwen3:4b-instruct checks-5, rules-only checks-6). No second person has reviewed the expected answers yet.
 
 <!-- end of results -->
 
@@ -58,6 +65,9 @@ Without a language model, only questions that name a part, notice or procedure a
 - **Claude:** set `ANTHROPIC_API_KEY`.
 - **Gemini:** set `GEMINI_API_KEY`. If there is a Claude key too, also set `MODEL_PROVIDER=gemini`. With a free key,
   Google may use what you send to improve its products, so use it only for the fictional demo data.
+- **Claude through the Claude Agent SDK:** run `uv sync --extra agent-sdk` (for Docker, build with
+  `EXTRAS="--extra agent-sdk"`), and set `ANTHROPIC_API_KEY` and `MODEL_PROVIDER=claude-agent-sdk`. The SDK runs the
+  conversation, but it can only use REVWISE's tools, under the same limits and checks.
 - **Qwen on your own machine:** install [Ollama](https://ollama.com), run `ollama pull qwen3:4b-instruct` and set
   `MODEL_PROVIDER=ollama`.
 
@@ -74,6 +84,8 @@ Without a language model, only questions that name a part, notice or procedure a
 6. Ask again which revision fits. Now there is a clear answer.
 7. Upload `fixtures/synthetic_oem/drafts/ECN-0262.pdf`, a change that is still a draft, but do not publish it. Its
    page lists the three documents that must be updated before the change can be released.
+8. Under **Reviews**, show the decided case and draft a Slack message. To be able to send it, set `SLACK_WEBHOOK_URL`
+   as described in `.env.example`.
 
 ## Develop
 
@@ -123,9 +135,10 @@ starts servers itself can run `python -m packages.mcp_server.main --stdio` with 
 | `packages/tools`, `packages/mcp_server` | The eight tools, and the server that offers them |
 | `packages/extraction`, `packages/ingestion` | Reading files, processing and publishing |
 | `packages/domain`, `packages/contracts` | Tables, records and shared formats |
+| `packages/integrations` | The connection to Slack |
 | `packages/retrieval`, `packages/evaluation` | Search and the benchmark |
 | `fixtures/` | The fictional documents, their hand-written facts and the benchmark questions |
-| `docs/` | [Architecture](docs/architecture.md), [operation](docs/runbook.md), [evaluation](docs/evaluation.md), [decisions](docs/decisions.md), [release checklist](docs/release-checklist.md), [data](docs/data-dictionary.md) |
+| `docs/` | [Architecture](docs/architecture.md), [operation](docs/runbook.md), [public demo](docs/deployment.md), [evaluation](docs/evaluation.md), [decisions](docs/decisions.md), [release checklist](docs/release-checklist.md), [data](docs/data-dictionary.md) |
 
 ## Known limits
 
@@ -134,12 +147,12 @@ starts servers itself can run `python -m packages.mcp_server.main --stdio` with 
 - **Scans need a person.** Printed English text is read with text recognition, and an administrator must compare
   every value with the page before it counts. Misread lines can be corrected next to the picture. Handwriting is
   not read, only reported.
-- **Expected answers are not independently reviewed.** The benchmark questions and labels were written during
-  development and still need a second person.
+- **No second person has reviewed the expected answers.** Another language model that saw only the raw files agrees
+  on 68 of 70. The [review sheet](docs/evaluation.md) for a person is ready.
 - **Only scans can be corrected by hand.** In other files the text is the document's own. If it is wrong, fix the
   file and upload it again.
 - **No product variants or site-specific setups.** The sample data has none.
 - **Some requested parts are not built,** such as choosing columns by hand in an unclear table. The
   [release checklist](docs/release-checklist.md) lists every difference from the design documents.
-- **Not hardened for the open internet.** Sign-in uses access tokens created on the command line, there is no
-  virus scan, and TLS has to be added in front.
+- **For invited people, not for the open internet.** The [public setup](docs/deployment.md) adds HTTPS, a virus scan
+  and limits, but there is no single sign-on, backup or alerting.

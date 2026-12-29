@@ -12,6 +12,30 @@ START, END = "<!-- results -->", "<!-- end of results -->"
 NAMES = {"development": "Development", "holdout": "Holdout"}
 
 
+def name_of(run: dict[str, Any]) -> str:
+    return run["model"] + (" (Agent SDK)" if run["provider"] == "claude-agent-sdk" else "")
+
+
+def comparability(runs: dict[tuple[str, str], dict[str, Any]]) -> str:
+    """Says plainly whether the columns may be compared."""
+    different: dict[str, dict[str, set[str]]] = {}
+    for purpose in NAMES:
+        same = {model: r["versions"] for (model, p), r in runs.items() if p == purpose}
+        for key in sorted({k for v in same.values() for k in v}):
+            if len({str(v.get(key)) for v in same.values()}) > 1:
+                for model, v in same.items():
+                    different.setdefault(key, {}).setdefault(model, set()).add(str(v.get(key)))
+    reviewed = all(r["versions"].get("gold_set_reviewed") for r in runs.values())
+    note = "" if reviewed else " No second person has reviewed the expected answers yet."
+    if not different:
+        return f"All models ran on the same versions of the questions, documents, tools and checks.{note}"
+    listed = "; ".join(
+        f"{key}: " + ", ".join(f"{model} {'/'.join(sorted(v))}" for model, v in sorted(by.items()))
+        for key, by in different.items()
+    )
+    return f"**These runs used different versions, so compare them with care** ({listed}).{note}"
+
+
 def share(value: list[int]) -> str:
     return f"{value[0]} of {value[1]}"
 
@@ -93,12 +117,12 @@ def targets(runs: dict[tuple[str, str], dict[str, Any]], models: list[str]) -> s
 
 def main() -> None:
     data = json.loads((ROOT / "docs" / "benchmark-results.json").read_text(encoding="utf-8"))
-    runs = {(r["model"], r["versions"].get("purpose", "development")): r for r in data["runs"]}
+    runs = {(name_of(r), r["versions"].get("purpose", "development")): r for r in data["runs"]}
     models = sorted({m for m, _ in runs}, key=lambda m: -sum(
         r["metrics"]["passed"][0] for (name, _), r in runs.items() if name == m))  # fmt: skip
     for path, text in (
-        ("README.md", short(runs, models)),
-        ("docs/evaluation.md", f"{full(runs, models)}\n\n{targets(runs, models)}"),
+        ("README.md", f"{short(runs, models)}\n\n{comparability(runs)}"),
+        ("docs/evaluation.md", f"{comparability(runs)}\n\n{full(runs, models)}\n\n{targets(runs, models)}"),
     ):
         file = ROOT / path
         before, _, after = file.read_text(encoding="utf-8").partition(START)

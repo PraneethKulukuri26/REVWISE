@@ -61,7 +61,7 @@ flowchart LR
 - **Around documents.** Text from uploads is data. It reaches a model only inside tool results, and it cannot
   change permissions, tools or rules. Files are parsed in the worker, not in the API.
 - **Around the model.** The model has no credentials and no access except the tools. It cannot approve, publish or
-  send anything, and there is no function in the system that sends.
+  send anything. Only an administrator can, for an approved decision and to one Slack channel (D58).
 - **Around keys.** Only the worker uses the Anthropic and Gemini keys. It never reaches the browser, the logs or the
   database. Access tokens are stored as hashes.
 

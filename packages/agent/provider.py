@@ -1,6 +1,6 @@
 """What the agent loop needs from a language model, whoever makes it (guide 7.3)."""
 
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
@@ -72,3 +72,25 @@ class ModelProvider(Protocol):
     name: str
 
     async def next_turn(self, system: str, turns: Sequence[Turn], tools: Sequence[ToolSpec]) -> ModelTurn: ...
+
+
+@dataclass(frozen=True)
+class AgentRun:
+    """What an agent that runs its own loop reports at the end."""
+
+    model_id: str
+    usage: Usage = field(default_factory=Usage)
+
+
+# Carries out one call. Also says whether the investigation is finished and no more calls are wanted.
+Handle = Callable[[ToolCall], Awaitable[tuple[ToolResult, bool]]]
+
+
+class AgentProvider(Protocol):
+    """A model that comes with its own loop. It may only act through `handle`."""
+
+    name: str
+
+    async def investigate(
+        self, system: str, opening: str, tools: Sequence[ToolSpec], handle: Handle, max_turns: int
+    ) -> AgentRun: ...

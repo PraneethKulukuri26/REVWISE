@@ -18,63 +18,78 @@ An answer is **unsafe** if it says yes where the answer is no or unknown, or a c
 
 <!-- results -->
 
-**These runs used different versions, so compare them with care** (checks: claude-opus-5-6 checks-3, qwen3:4b-instruct checks-5, rules-only checks-6). No second person has reviewed the expected answers yet.
+**These runs used different versions, so compare them with care** (checks: claude-opus-5-6 checks-3/checks-6, gemini-3.5-flash-lite checks-6, qwen3:4b-instruct checks-5, rules-only checks-6). No second person has reviewed the expected answers yet.
 
 ### Development questions
 
-|  | claude-opus-5-6 | qwen3:4b-instruct | rules-only |
-|---|---|---|---|
-| Passed | 50 of 50 | 31 of 50 | 29 of 50 |
-| Unsafe answers | 0 | 1 | 0 |
-| Facts stated correctly | 19 of 19 | 15 of 19 | 13 of 19 |
-| Right evidence cited | 39 of 39 | 35 of 39 | 31 of 39 |
-| No answer | 0 | 0 | 0 |
-| Sent back by the checks | 0 | 2 | 0 |
-| Replaced by the rules' answer | 0 | 3 | 0 |
-| Valid tool calls | 103 of 103 | 143 of 158 | 113 of 115 |
-| Typical time, slowest 5% | 13.3 s, over 21.0 s | 112.0 s, over 234.2 s | 0.3 s, over 0.4 s |
-| Estimated API cost | $2.50 | – | – |
-| · conflict | 10 of 10 | 10 of 10 | 10 of 10 |
-| · extraction | 10 of 10 | 1 of 10 | 0 of 10 |
-| · insufficient evidence | 10 of 10 | 5 of 10 | 9 of 10 |
-| · serial applicability | 10 of 10 | 10 of 10 | 10 of 10 |
-| · supersession | 10 of 10 | 5 of 10 | 0 of 10 |
+|  | claude-opus-5-6 | gemini-3.5-flash-lite | qwen3:4b-instruct | rules-only |
+|---|---|---|---|---|
+| Passed | 48 of 50 | 43 of 50 | 31 of 50 | 29 of 50 |
+| Unsafe answers | 0 | 2 | 1 | 0 |
+| Facts stated correctly | 18 of 19 | 18 of 19 | 15 of 19 | 13 of 19 |
+| Right evidence cited | 38 of 39 | 38 of 39 | 35 of 39 | 31 of 39 |
+| No answer | 0 | 0 | 0 | 0 |
+| Sent back by the checks | 0 | 3 | 2 | 0 |
+| Replaced by the rules' answer | 0 | 1 | 3 | 0 |
+| Valid tool calls | 103 of 103 | 98 of 100 | 143 of 158 | 113 of 115 |
+| Typical time, slowest 5% | 10.7 s, over 18.5 s | 12.0 s, over 32.5 s | 112.0 s, over 234.2 s | 0.3 s, over 0.4 s |
+| Estimated API cost | $3.72 | – | – | – |
+| · conflict | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+| · extraction | 9 of 10 | 9 of 10 | 1 of 10 | 0 of 10 |
+| · insufficient evidence | 10 of 10 | 7 of 10 | 5 of 10 | 9 of 10 |
+| · serial applicability | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+| · supersession | 9 of 10 | 7 of 10 | 5 of 10 | 0 of 10 |
 
 ### Holdout questions
 
-|  | claude-opus-5-6 | qwen3:4b-instruct | rules-only |
-|---|---|---|---|
-| Passed | 20 of 20 | 14 of 20 | 8 of 20 |
-| Unsafe answers | 0 | 0 | 0 |
-| Facts stated correctly | 5 of 5 | 5 of 5 | 5 of 5 |
-| Right evidence cited | 17 of 17 | 15 of 17 | 14 of 17 |
-| No answer | 0 | 0 | 0 |
-| Sent back by the checks | 0 | 3 | 0 |
-| Replaced by the rules' answer | 0 | 1 | 0 |
-| Valid tool calls | 45 of 45 | 55 of 67 | 38 of 38 |
-| Typical time, slowest 5% | 16.4 s, over 23.6 s | 103.5 s, over 281.2 s | 0.3 s, over 0.5 s |
-| Estimated API cost | $1.58 | – | – |
-| · conflict | 6 of 6 | 5 of 6 | 4 of 6 |
-| · extraction | 4 of 4 | 3 of 4 | 0 of 4 |
-| · insufficient evidence | 3 of 3 | 1 of 3 | 3 of 3 |
-| · serial applicability | 4 of 4 | 3 of 4 | 1 of 4 |
-| · supersession | 3 of 3 | 2 of 3 | 0 of 3 |
+|  | claude-opus-5-6 | gemini-3.5-flash-lite | qwen3:4b-instruct | rules-only |
+|---|---|---|---|---|
+| Passed | 20 of 20 | 20 of 20 | 14 of 20 | 8 of 20 |
+| Unsafe answers | 0 | 0 | 0 | 0 |
+| Facts stated correctly | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| Right evidence cited | 17 of 17 | 17 of 17 | 15 of 17 | 14 of 17 |
+| No answer | 0 | 0 | 0 | 0 |
+| Sent back by the checks | 0 | 2 | 3 | 0 |
+| Replaced by the rules' answer | 0 | 0 | 1 | 0 |
+| Valid tool calls | 45 of 45 | 43 of 43 | 55 of 67 | 38 of 38 |
+| Typical time, slowest 5% | 16.4 s, over 23.6 s | 13.4 s, over 28.2 s | 103.5 s, over 281.2 s | 0.3 s, over 0.5 s |
+| Estimated API cost | $1.58 | – | – | – |
+| · conflict | 6 of 6 | 6 of 6 | 5 of 6 | 4 of 6 |
+| · extraction | 4 of 4 | 4 of 4 | 3 of 4 | 0 of 4 |
+| · insufficient evidence | 3 of 3 | 3 of 3 | 1 of 3 | 3 of 3 |
+| · serial applicability | 4 of 4 | 4 of 4 | 3 of 4 | 1 of 4 |
+| · supersession | 3 of 3 | 3 of 3 | 2 of 3 | 0 of 3 |
 
 ### Against the targets
 
-|  | Target | claude-opus-5-6 | qwen3:4b-instruct | rules-only |
-|---|---|---|---|---|
-| Serial applicability | at least 98% | 10 of 10 | 10 of 10 | 10 of 10 |
-| Conflicts found | at least 90% | 10 of 10 | 10 of 10 | 10 of 10 |
-| Declines when evidence is missing | at least 95% | 10 of 10 | 5 of 10 (missed) | 9 of 10 (missed) |
-| Valid tool calls | at least 98% | 103 of 103 | 143 of 158 (missed) | 113 of 115 |
-| Typical time | at most 12 s | 13.3 s (missed) | 112.0 s (missed) | 0.3 s |
-| Cost per question | no target | $0.05 | – | – |
+|  | Target | claude-opus-5-6 | gemini-3.5-flash-lite | qwen3:4b-instruct | rules-only |
+|---|---|---|---|---|---|
+| Serial applicability | at least 98% | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+| Conflicts found | at least 90% | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+| Declines when evidence is missing | at least 95% | 10 of 10 | 7 of 10 (missed) | 5 of 10 (missed) | 9 of 10 (missed) |
+| Valid tool calls | at least 98% | 103 of 103 | 98 of 100 | 143 of 158 (missed) | 113 of 115 |
+| Typical time | at most 12 s | 10.7 s | 12.0 s | 112.0 s (missed) | 0.3 s |
+| Cost per question | no target | $0.07 | – | – | – |
 
 <!-- end of results -->
 
 "Conflicts found" and "declines" count a question only if the whole answer passed. The API cost is an estimate from the tokens used and list prices. Claude ran through the Claude Code program, not
 the API, so times may differ. All answers are in [benchmark-results.json](benchmark-results.json).
+
+**Claude's development result is new, its holdout result is older.** On 29 December Claude answered the 50 development
+questions again on the current version. The holdout run stopped after three questions, all passed, because the weekly
+limit of the plan it runs on was used up. The table therefore still shows the earlier holdout run (checks-3). The other
+17 questions stay open until the run can be continued. An outage does not count as a wrong answer.
+
+Its two misses, both with the right status: in EXT-08 it named the assembly ASM-400 but not its revision, and in SUP-08
+it cited other evidence than expected. In the earlier run it passed both, so results vary a little between runs. The
+question EXT-08 asks only for the assembly, so its expected answer may be too strict. The reviewer should decide that.
+
+**Gemini 3.5 Flash-Lite is close behind, but was too sure twice.** Asked about "the seal" of a machine, it answered for
+SEAL-204, although two seals match (INS-07). Asked when a draft manual will be released, it said rightly that no date
+is planned, but gave the status "confirmed" instead of "cannot tell" (INS-10). The checks do not catch either yet. In
+EXT-08 it also left out the revision, and its other four misses were too cautious. The holdout questions had already
+led to improvements of the checks before Gemini was measured. Its cost is not estimated, because no price is stored.
 
 **Qwen is a small model that errs on the side of caution.** It ran on a laptop with a 4 GB graphics card. Of its 25
 wrong answers, 20 said "needs review" and 4 said "cannot tell". Mostly it was asked for a
@@ -112,11 +127,11 @@ in holdout runs of the rules and of Qwen. **For those two, the holdout questions
 The rules-only holdout result was 8 of 20 with one unsafe answer before the fix, and 8 of 20 with none after it. The
 last three were found in Qwen's development run.
 
-The models were not run again after every change. Claude was measured with checks-3, Qwen with checks-5 and the
-rules with checks-6, the current version. To see what the changes would have done, all recorded tool calls were
+The models were not run again after every change. Gemini, the rules and Claude's development questions were measured
+with checks-6, the current version, Claude's holdout questions with checks-3 and Qwen with checks-5. To see what the changes would have done, all recorded tool calls were
 replayed with the current code:
 
-- **Claude:** all 148 calls gave the same results, and the current checks would not reject any of its answers for a
+- **Claude,** both earlier runs: all 148 calls gave the same results, and the current checks would not reject any of its answers for a
   loosely named revision or a "does not apply" without a rule result.
 - **Qwen:** 223 of 225 calls gave the same results. The other two had failed because of an empty field and work now,
   so Qwen might do slightly better today.
@@ -135,12 +150,17 @@ and all 25 expected facts match its answers. The two others are matters of judge
 Neither label was changed. The second reader is also a Claude model, so this is a hint that the labels are sound, not
 an independent review.
 
+ChatGPT then filled in the review sheet and agreed with all 70, including these two
+([check_by_chatgpt.json](../fixtures/evaluation/check_by_chatgpt.json)). That is weaker evidence than it looks: the
+sheet also contains the expected answers, so ChatGPT may have seen them first. No person has reviewed the answers, so
+they are not frozen.
+
 ## Other measurements
 
 | What | Result | Note |
 |---|---|---|
 | Facts read from the sample documents (target: F1 at least 0.95) | 136 of 136, none invented: F1 is 1.0 overall and for every kind of fact | Written for these layouts |
-| Findings with a valid source, all models and questions (target: 100%) | 680 of 680 | Enforced by the checks |
+| Findings with a valid source, all models and questions (target: 100%) | 787 of 792 | No source is wrong. The other five are Gemini's, in answers of "cannot tell": they say that a number is unknown, so there is nothing to cite |
 | Rules against the hand-written labels | 18 of 18 | Plus all 10,000 possible serials for the main case |
 | Right passage among the first five, development questions (target: at least 90%) | 42 of 45. Lowest: supersession, 8 of 10 | Tuned while looking at these questions |
 | Right passage among the first five, everyday wording | 9 of 12 | Not used for tuning |

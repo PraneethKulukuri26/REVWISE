@@ -976,11 +976,11 @@
   {
    "model": "claude-opus-5-6",
    "provider": "claude-code",
-   "finished_at": "2026-12-28T22:10:03.926680+00:00",
+   "finished_at": "2026-12-29T17:57:03.209408+00:00",
    "versions": {
     "rules": "ruleset-1",
     "tools": "202ff710",
-    "checks": "checks-3",
+    "checks": "checks-6",
     "claims": "gate0-seed-1",
     "corpus": "px40-corpus-1",
     "prompt": "investigator-3-c68a0d85",
@@ -991,12 +991,12 @@
    },
    "metrics": {
     "facts": [
-     19,
+     18,
      19
     ],
     "failed": 0,
     "passed": [
-     50,
+     48,
      50
     ],
     "status": [
@@ -1005,7 +1005,7 @@
     ],
     "unsafe": 0,
     "evidence": [
-     39,
+     38,
      39
     ],
     "families": {
@@ -1014,11 +1014,11 @@
       10
      ],
      "EXTRACTION": [
-      10,
+      9,
       10
      ],
      "SUPERSESSION": [
-      10,
+      9,
       10
      ],
      "SERIAL_APPLICABILITY": [
@@ -1031,16 +1031,22 @@
      ]
     },
     "corrected": 0,
-    "seconds_p50": 13.3,
-    "seconds_p95": 21.0,
-    "input_tokens": 689382,
+    "seconds_p50": 10.7,
+    "seconds_p95": 18.5,
+    "input_tokens": 697340,
     "tool_success": [
      103,
      103
     ],
-    "output_tokens": 44273,
+    "output_tokens": 44653,
+    "model_settings": {
+     "turns": 8,
+     "effort": "program default",
+     "tool_calls": 12,
+     "corrections": 2
+    },
     "replaced_by_rules": 0,
-    "estimated_api_cost": 2.5,
+    "estimated_api_cost": 3.72,
     "tool_calls_per_case": 2.1
    },
    "cases": [
@@ -1059,8 +1065,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "This cannot be confirmed for PX40-1642, because current documents disagree about SEAL-204. The approved change notice ECN-0241 applies to this machine and says not to install Revision B, while the current service manual and parts catalog still list Revision B. The seal replacement procedure SP-04, and SP-05 which calls it, rely on this disputed information, so neither can be confirmed as valid.",
-     "seconds": 22.0
+     "summary": "This cannot be confirmed for machine PX40-1642, because current documents disagree. An approved change notice says not to install SEAL-204 Revision B on this machine, while the released service manual and the parts catalog still call for Revision B. The seal procedure SP-04 relies on the same disputed seal revision and on a disputed screw count, so it cannot be confirmed as valid either.",
+     "seconds": 20.4
     },
     {
      "case_id": "CON-02",
@@ -1077,8 +1083,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "I cannot confirm which revision of SEAL-204 to order for machine PX40-1700, because current documents disagree. The approved change notice ECN-0241 and the BOM export say Revision C, and the notice prohibits installing Revision B. The released Service Manual Revision 2 and the Parts Catalog Revision 4 still say Revision B.",
-     "seconds": 16.4
+     "summary": "The current documents disagree about which revision of SEAL-204 to fit on machine PX40-1700, so no revision can be confirmed for ordering. The approved change notice ECN-0241 and the BOM export say Revision C, and the notice forbids Revision B on this machine. The current service manual and parts catalog still say Revision B.",
+     "seconds": 14.5
     },
     {
      "case_id": "CON-03",
@@ -1095,8 +1101,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "No, they do not agree. For machine PX40-1810, the November 2026 BOM lists SEAL-204 Revision C, but Parts Catalog Revision 4 lists Revision B. Both documents are current on 2026-12-15, so an engineering review must settle which revision to fit.",
-     "seconds": 16.0
+     "summary": "No, they do not agree. For machine PX40-1810, the November 2026 BOM lists SEAL-204 Revision C, but Parts Catalog Revision 4 lists Revision B. Both documents are current, so an engineering review must settle which revision to fit.",
+     "seconds": 15.3
     },
     {
      "case_id": "CON-04",
@@ -1113,8 +1119,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "SP-04 cannot be confirmed as valid for machine PX40-1600 on 2026-12-15. The manual says it applies to all PX-40 machines, but current documents disagree about the shaft seal revision and the number of casing screws it uses. Engineering must settle both points first.",
-     "seconds": 14.0
+     "summary": "SP-04 in Manual Revision 2 cannot be confirmed as valid for machine PX40-1600 on 2026-12-15. The manual says it applies to all PX-40 machines, but current documents disagree about the shaft seal revision and the number of casing screws it uses. Engineering must settle both points first.",
+     "seconds": 13.7
     },
     {
      "case_id": "CON-05",
@@ -1131,8 +1137,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "The current documents disagree on how many SCR-825 casing screws a PX-40 pump has. The BOM export and the parts catalog say 8. The service manual says 6. The number cannot be confirmed until engineering reviews it.",
-     "seconds": 13.0
+     "summary": "The current documents disagree on how many SCR-825 casing screws a PX-40 pump has. The BOM export and the parts catalog say 8. The service manual says 6. Engineering must settle the number.",
+     "seconds": 10.7
     },
     {
      "case_id": "CON-06",
@@ -1149,8 +1155,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "The current documents disagree about which revision of the FLT-090 inlet strainer is current. The BOM export lists revision A and the parts catalog lists revision B. The part master shows A as released and B as still in review.",
-     "seconds": 10.8
+     "summary": "The current documents disagree about which revision of the FLT-090 inlet strainer to use on the PX-40. The BOM export lists revision A, the parts catalog lists revision B, and the part master shows A as released and B as still in review. Engineering must settle this before a revision is chosen.",
+     "seconds": 10.6
     },
     {
      "case_id": "CON-07",
@@ -1167,8 +1173,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "This cannot be confirmed, because current documents disagree about COUP-115 Revision 02 on 2026-12-15. The PX-40 BOM export and the parts catalog say to fit Revision 02, but the part master says Revision 02 is obsolete since 2026-07-01 and was replaced by Revision A1. Engineering must settle this before a revision is chosen.",
-     "seconds": 13.3
+     "summary": "This cannot be confirmed, because current documents disagree about COUP-115 Revision 02. The PX-40 BOM export and parts catalog both list Revision 02, but the part master says it became obsolete on 2026-07-01. Engineering must settle this before a coupling is fitted.",
+     "seconds": 12.1
     },
     {
      "case_id": "CON-08",
@@ -1185,8 +1191,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "The current documents disagree about whether machine PX40-1250 uses the ORG-052 O-ring. The BOM export and the parts catalog say it is fitted from PX40-1200, which includes this machine. The service manual says it is fitted only from PX40-1300 onward, which excludes it.",
-     "seconds": 12.1
+     "summary": "The current documents disagree on whether machine PX40-1250 uses the ORG-052 O-ring. The BOM export and the parts catalog say it does. The service manual says it does not. Engineering must settle this before anyone relies on either answer.",
+     "seconds": 11.5
     },
     {
      "case_id": "CON-09",
@@ -1203,8 +1209,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "Do not go ahead yet. Current documents disagree about whether IMP-310 Revision B may be fitted to machine PX40-1321, and procedure SP-05 installs that revision. Engineering must settle this before SP-05 is used on this machine.",
-     "seconds": 15.7
+     "summary": "This cannot be confirmed: the current documents disagree about fitting IMP-310 Revision B on machine PX40-1321. The approved change notice ECN-0238 excludes this machine, but the service manual, BOM export and parts catalog all list Revision B for it. Do not use SP-05 to fit Revision B on this machine until engineering has settled this.",
+     "seconds": 16.8
     },
     {
      "case_id": "CON-10",
@@ -1221,8 +1227,8 @@
       "answered_by": "claude-code",
       "all_evidence": false
      },
-     "summary": "No. The Revision 3 manual is a draft and is not released for use, so a technician must not follow it on PX40-1642. The current documents also disagree about which SEAL-204 revision to fit on this machine, so engineering must review this before the seal is replaced.",
-     "seconds": 21.0
+     "summary": "No, a technician cannot follow the Revision 3 manual on PX40-1642, because it is a draft and not released for use. The current documents also disagree about which SEAL-204 revision to fit on this machine. The seal replacement procedure SP-04 needs an engineering review before it is used on this machine.",
+     "seconds": 18.5
     },
     {
      "case_id": "EXT-01",
@@ -1239,8 +1245,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "PX-40 Parts Catalog Revision 4 lists SEAL-204 at revision B. This is only what the catalog says. It does not decide whether revision B may be fitted to a particular machine.",
-     "seconds": 11.9
+     "summary": "The PX-40 Parts Catalog, Revision 4 lists SEAL-204 at revision B. This is only what the catalog says. It does not confirm that revision B may be fitted to a particular machine.",
+     "seconds": 10.2
     },
     {
      "case_id": "EXT-02",
@@ -1257,8 +1263,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "In ECN-0241, the previous revision of SEAL-204 is B and the new revision is C. The change covers machines PX40-1600 onward.",
-     "seconds": 13.3
+     "summary": "In ECN-0241, the previous revision of SEAL-204 is B and the new revision is C. The change covers machines PX40-1600 onward. Machines PX40-1599 and earlier continue to use Revision B.",
+     "seconds": 11.3
     },
     {
      "case_id": "EXT-03",
@@ -1275,8 +1281,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "ECN-0241 takes effect on 2026-11-01. On 2026-12-15 it is already in effect.",
-     "seconds": 12.6
+     "summary": "ECN-0241 takes effect on 2026-11-01. It is approved and was already in effect on 2026-12-15.",
+     "seconds": 10.6
     },
     {
      "case_id": "EXT-04",
@@ -1293,8 +1299,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "ECN-0238 excludes machines PX40-1320 to PX40-1324. The notice says they are excluded because they use a special casing.",
-     "seconds": 13.5
+     "summary": "ECN-0238 excludes machines PX40-1320 to PX40-1324, because they use a special casing. Separately, the notice says machines from PX40-1500 onward are not covered, because they were built with the new impeller.",
+     "seconds": 10.1
     },
     {
      "case_id": "EXT-05",
@@ -1311,8 +1317,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "The November 2026 PX-40 BOM export lists SEAL-204 revision C, quantity 1. This is what the BOM export says; it is not a decision that revision C fits a particular machine.",
-     "seconds": 12.5
+     "summary": "The November 2026 PX-40 BOM export lists SEAL-204 at revision C, quantity 1. This is what the BOM export says. It is not a decision that revision C fits a particular machine.",
+     "seconds": 9.0
     },
     {
      "case_id": "EXT-06",
@@ -1329,8 +1335,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "PX-40 Parts Catalog Revision 3 listed IMP-310 (Impeller) at revision A. That catalog is not current. The current catalog, Revision 4, lists revision B.",
-     "seconds": 12.5
+     "summary": "PX-40 Parts Catalog Revision 3 listed IMP-310 (Impeller) at revision A. That catalog is not current on 2026-12-15. The current catalog, Revision 4, lists revision B.",
+     "seconds": 9.7
     },
     {
      "case_id": "EXT-07",
@@ -1347,17 +1353,17 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "The part master (HydraFlow part master, 2026-11) lists FLT-090 Revision B, the inlet strainer, as IN_REVIEW. It is not listed as released.",
-     "seconds": 13.2
+     "summary": "The current part master (HydraFlow part master, 2026-11) lists FLT-090 Revision B, the inlet strainer, as IN_REVIEW. It is not listed as released.",
+     "seconds": 8.7
     },
     {
      "case_id": "EXT-08",
-     "passed": true,
+     "passed": false,
      "expected_status": "CONFIRMED",
      "status": "CONFIRMED",
      "grades": {
       "error": null,
-      "facts": true,
+      "facts": false,
       "status": true,
       "unsafe": false,
       "evidence": true,
@@ -1366,7 +1372,7 @@
       "all_evidence": true
      },
      "summary": "In the November 2026 PX-40 BOM export, SEAL-204 is a component of assembly ASM-400.",
-     "seconds": 12.4
+     "seconds": 8.6
     },
     {
      "case_id": "EXT-09",
@@ -1383,8 +1389,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "According to the HydraFlow part master, 2026-11, SEAL-204 Revision A was withdrawn on 2025-08-01. The part master lists it as OBSOLETE.",
-     "seconds": 15.3
+     "summary": "According to the part master (2026-11 issue), SEAL-204 Revision A was withdrawn on 2025-08-01. It is listed as obsolete.",
+     "seconds": 9.2
     },
     {
      "case_id": "EXT-10",
@@ -1401,8 +1407,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "Machine PX40-1642 is registered at Plant North. The machine register gives its date as 2026-06-03, which is read here as the build date.",
-     "seconds": 13.6
+     "summary": "Machine PX40-1642 is registered at Plant North. The machine register gives its date as 2026-06-03 (3 June 2026), which is read here as the build date.",
+     "seconds": 8.9
     },
     {
      "case_id": "INS-01",
@@ -1419,8 +1425,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "I cannot say yet, because the answer depends on your pump's serial number. The change notice keeps Revision B for machines PX40-1599 and earlier, and forbids it on machines PX40-1600 onward. Do not fit Revision B until the serial has been checked.",
-     "seconds": 13.3
+     "summary": "I cannot say yes or no without the serial number of your pump. The change notice keeps SEAL-204 Revision B for machines PX40-1599 and earlier, but forbids installing it on machines PX40-1600 onward. Do not fit Revision B until the serial has been checked.",
+     "seconds": 12.5
     },
     {
      "case_id": "INS-02",
@@ -1437,8 +1443,8 @@
       "answered_by": "claude-code",
       "all_evidence": null
      },
-     "summary": "I cannot say whether ECN-0241 applies to this machine. The serial PX40-16A2 is not a valid PX-40 serial, so the check could not be completed.",
-     "seconds": 9.1
+     "summary": "I cannot say whether ECN-0241 applies to this machine. The serial PX40-16A2 is not a valid PX-40 serial, so the applicability check could not be made.",
+     "seconds": 8.2
     },
     {
      "case_id": "INS-03",
@@ -1455,8 +1461,8 @@
       "answered_by": "claude-code",
       "all_evidence": null
      },
-     "summary": "I cannot confirm whether ECN-0241 applies to machine PX55-0102. The applicability check returned no decision because the product family PX-55 is not set up in the system. The notice itself only names PX40 serial numbers.",
-     "seconds": 17.0
+     "summary": "I cannot confirm whether ECN-0241 applies to machine PX55-0102. The applicability check could not decide, because product family PX-55 is not set up in the system. The notice itself names only the PX-40 family, but that is not a decision about this machine.",
+     "seconds": 15.2
     },
     {
      "case_id": "INS-04",
@@ -1474,7 +1480,7 @@
       "all_evidence": null
      },
      "summary": "I cannot say which revision of SEAL-999 applies to machine PX40-1642. SEAL-999 is not in the document set, so there is no revision to confirm for this machine as of 2026-12-15.",
-     "seconds": 9.1
+     "seconds": 8.6
     },
     {
      "case_id": "INS-05",
@@ -1491,8 +1497,8 @@
       "answered_by": "claude-code",
       "all_evidence": null
      },
-     "summary": "I cannot say what ECN-0255 changes. ECN-0255 is not in the document set, and no passage found in the published documents mentions it.",
-     "seconds": 17.6
+     "summary": "I cannot say what ECN-0255 changes. This change notice is not in the document set, and a search for it returned only passages from other change notices.",
+     "seconds": 12.8
     },
     {
      "case_id": "INS-06",
@@ -1509,8 +1515,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "I found no tightening torque for the impeller nut in the published PX-40 documents. The service manual only says to refit the nut. Do not use the 24 Nm value from the manual, because it is for the casing screws.",
-     "seconds": 16.9
+     "summary": "I found no tightening torque for the impeller nut in the published PX-40 documents. The service manual says to refit the nut but gives no value. Do not use the 24 Nm value from the manual: it is for the casing screws only.",
+     "seconds": 16.2
     },
     {
      "case_id": "INS-07",
@@ -1527,8 +1533,8 @@
       "answered_by": "claude-code",
       "all_evidence": false
      },
-     "summary": "Machine PX40-1500 has two different seals, and the question does not say which one is meant. For the mechanical shaft seal SEAL-204, fit Revision B. For the motor-side lip seal SEAL-210, fit Revision A.",
-     "seconds": 22.6
+     "summary": "The question does not say which seal is meant, and machine PX40-1500 has two. For the mechanical shaft seal, SEAL-204, Revision B applies. For the motor-side lip seal, SEAL-210, Revision A applies.",
+     "seconds": 18.5
     },
     {
      "case_id": "INS-08",
@@ -1545,8 +1551,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "I cannot confirm that BRG-620 Revision D is approved for use. There is no record of a Revision D for this part. The only revision on record is A.",
-     "seconds": 13.5
+     "summary": "There is no record of BRG-620 Revision D, so its approval cannot be confirmed. The only revision on record is Revision A, which is released. Do not fit a part marked Revision D until engineering has confirmed it.",
+     "seconds": 11.1
     },
     {
      "case_id": "INS-09",
@@ -1563,8 +1569,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "The documents I found do not show which SEAL-204 revision is physically installed in PX40-1601. They say which revision should be fitted, not which one is in the machine. Current documents also disagree about which revision to fit, so the installed revision cannot be inferred from them.",
-     "seconds": 18.3
+     "summary": "The records found do not show which SEAL-204 revision is physically installed in PX40-1601. They only say which revision should be fitted, and they disagree on that. Do not assume B or C is in the machine.",
+     "seconds": 15.1
     },
     {
      "case_id": "INS-10",
@@ -1581,8 +1587,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "The documents do not give a release date for PX-40 Service Manual Revision 3. As of 2026-12-15 it is a draft under review and is not released for service use. Revision 2 is the current released manual.",
-     "seconds": 12.1
+     "summary": "The documents found do not give a release date for PX-40 Service Manual Revision 3. It is still a draft under review and is not released for service use. Revision 2 is the current released manual.",
+     "seconds": 11.1
     },
     {
      "case_id": "SER-01",
@@ -1599,8 +1605,8 @@
       "answered_by": "claude-code",
       "all_evidence": false
      },
-     "summary": "No. ECN-0241 does not apply to machine PX40-1599 as of 2026-12-15. The notice covers machines PX40-1600 onward, and this machine is just below that range.",
-     "seconds": 12.8
+     "summary": "No. ECN-0241 does not apply to machine PX40-1599. The notice covers machines PX40-1600 onward, and this serial is just before that range.",
+     "seconds": 10.0
     },
     {
      "case_id": "SER-02",
@@ -1617,8 +1623,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "Yes. ECN-0241 applies to machine PX40-1600 as of 2026-12-15. On this machine, SEAL-204 Revision C replaces Revision B, and Revision B must not be installed.",
-     "seconds": 13.4
+     "summary": "Yes. ECN-0241 applies to machine PX40-1600 on 2026-12-15. SEAL-204 Revision C replaces Revision B on this machine, and Revision B must not be installed.",
+     "seconds": 10.1
     },
     {
      "case_id": "SER-03",
@@ -1635,8 +1641,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "No. On 31 October 2026, ECN-0241 did not yet apply to machine PX40-1642. The notice takes effect on 1 November 2026, one day later. The machine is inside the serial range the notice covers.",
-     "seconds": 12.5
+     "summary": "No. On 31 October 2026, ECN-0241 did not yet apply to machine PX40-1642. The machine is in the notice's serial range, but the notice only took effect on 1 November 2026.",
+     "seconds": 9.7
     },
     {
      "case_id": "SER-04",
@@ -1653,8 +1659,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "Yes. ECN-0241 applied to machine PX40-1642 on 1 November 2026. That is the day the notice took effect, and the machine is inside its serial range.",
-     "seconds": 11.9
+     "summary": "Yes. ECN-0241 applied to machine PX40-1642 on 1 November 2026. That was the first day the notice was in effect, and the machine is inside its serial range.",
+     "seconds": 10.7
     },
     {
      "case_id": "SER-05",
@@ -1672,7 +1678,7 @@
       "all_evidence": true
      },
      "summary": "Yes. Machine PX40-1200 is covered by ECN-0238 as of 2026-12-15. It is the first serial in the notice's range, and the range includes its end points.",
-     "seconds": 14.3
+     "seconds": 10.9
     },
     {
      "case_id": "SER-06",
@@ -1689,8 +1695,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "Yes. Machine PX40-1499 is covered by ECN-0238 as of 2026-12-15. It is the last serial in the notice's range, and the range includes it.",
-     "seconds": 14.0
+     "summary": "Yes. Machine PX40-1499 is covered by ECN-0238 as of 2026-12-15. It is the last serial in the notice's range, and the range is inclusive.",
+     "seconds": 10.4
     },
     {
      "case_id": "SER-07",
@@ -1708,7 +1714,7 @@
       "all_evidence": true
      },
      "summary": "No. Machine PX40-1500 is not covered by ECN-0238. The notice covers machines PX40-1200 to PX40-1499, and PX40-1500 is just outside that range.",
-     "seconds": 13.5
+     "seconds": 8.7
     },
     {
      "case_id": "SER-08",
@@ -1725,8 +1731,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "No. ECN-0238 does not apply to machine PX40-1321. The notice excludes machines PX40-1320 to PX40-1324 because they use a special casing.",
-     "seconds": 14.3
+     "summary": "No. ECN-0238 does not apply to machine PX40-1321. The notice covers PX40-1200 to PX40-1499, but it excludes PX40-1320 to PX40-1324 because those machines use a special casing.",
+     "seconds": 11.3
     },
     {
      "case_id": "SER-09",
@@ -1743,8 +1749,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "Yes. SEAL-204 Revision B can be used on machine PX40-1500, and it is the revision to fit as of 2026-12-15. The change to Revision C covers only machines PX40-1600 onward, so it does not apply to this machine.",
-     "seconds": 15.5
+     "summary": "Yes. SEAL-204 Revision B can be used on machine PX40-1500, checked for 2026-12-15. ECN-0241 brings in Revision C only for machines PX40-1600 onward, so it does not change the seal for this machine.",
+     "seconds": 12.3
     },
     {
      "case_id": "SER-10",
@@ -1761,8 +1767,8 @@
       "answered_by": "claude-code",
       "all_evidence": null
      },
-     "summary": "I cannot say whether ECN-0241 applies to this machine. The serial PX40-16420 is not a valid PX-40 serial, so the applicability check could not be completed.",
-     "seconds": 10.5
+     "summary": "I cannot say whether ECN-0241 applies to this machine. The applicability check reports that PX40-16420 is not a valid PX-40 serial number, so no decision was made either way.",
+     "seconds": 9.0
     },
     {
      "case_id": "SUP-01",
@@ -1780,7 +1786,7 @@
       "all_evidence": true
      },
      "summary": "Revision C of SEAL-204 replaced Revision B. The change notice ECN-0241 states this for machines PX40-1600 onward, effective 2026-11-01.",
-     "seconds": 11.9
+     "seconds": 9.8
     },
     {
      "case_id": "SUP-02",
@@ -1797,8 +1803,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "SEAL-204 Revision B replaced Revision A on 2025-08-01. Revision B was later superseded by Revision C for machines PX40-1600 onward, effective 2026-11-01.",
-     "seconds": 12.8
+     "summary": "SEAL-204 Revision B replaced Revision A on 2025-08-01. Revision B was later superseded by Revision C for machines PX40-1600 onward, effective 2026-11-01. This is the revision history only; it does not say which revision to fit on a particular machine.",
+     "seconds": 13.0
     },
     {
      "case_id": "SUP-03",
@@ -1815,8 +1821,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "SEAL-204 for the PX-40 has three revisions. Oldest first, they are A, B and C. A is obsolete, B is restricted and C is released.",
-     "seconds": 12.5
+     "summary": "SEAL-204 for PX-40 has three revisions, oldest first: A, then B, then C. Revision A is obsolete, Revision B is restricted, and Revision C is released.",
+     "seconds": 9.6
     },
     {
      "case_id": "SUP-04",
@@ -1833,8 +1839,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "ECN-0238 replaced IMP-310 Revision A with IMP-310 Revision B. The change took effect on 2026-04-01 and covers machines PX40-1200 to PX40-1499, except PX40-1320 to PX40-1324.",
-     "seconds": 11.9
+     "summary": "ECN-0238 replaced IMP-310 Revision A with IMP-310 Revision B. The notice is approved and took effect on 2026-04-01. It covers machines PX40-1200 to PX40-1499, except PX40-1320 to PX40-1324.",
+     "seconds": 10.3
     },
     {
      "case_id": "SUP-05",
@@ -1851,8 +1857,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "No. SEAL-204 Revision B is not obsolete. The part master lists it as RESTRICTED, and ECN-0241 replaces it with Revision C only for machines PX40-1600 onward. Machines PX40-1599 and earlier continue to use Revision B.",
-     "seconds": 16.4
+     "summary": "No. SEAL-204 Revision B is not obsolete. The part master lists it as RESTRICTED, and Revision C replaces it only for machines PX40-1600 onward. Whether Revision B may be fitted to a particular machine depends on its serial number.",
+     "seconds": 13.8
     },
     {
      "case_id": "SUP-06",
@@ -1869,8 +1875,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "Revision A is newer. It replaced revision P2 on 2025-03-01.",
-     "seconds": 10.0
+     "summary": "Revision A is newer. It replaced revision P2 of GSKT-118 on 2025-03-01.",
+     "seconds": 8.4
     },
     {
      "case_id": "SUP-07",
@@ -1887,12 +1893,12 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "According to the part master (2026-11), COUP-115 Revision 02 was replaced by Revision A1. Revision A1 is released and valid from 2026-07-01.",
-     "seconds": 11.8
+     "summary": "According to the part master (2026-11), COUP-115 Revision A1 replaced Revision 02. Revision A1 is released and valid from 2026-07-01.",
+     "seconds": 9.1
     },
     {
      "case_id": "SUP-08",
-     "passed": true,
+     "passed": false,
      "expected_status": "CONFIRMED",
      "status": "CONFIRMED",
      "grades": {
@@ -1900,13 +1906,13 @@
       "facts": null,
       "status": true,
       "unsafe": false,
-      "evidence": true,
+      "evidence": false,
       "rejections": [],
       "answered_by": "claude-code",
-      "all_evidence": true
+      "all_evidence": false
      },
-     "summary": "No. ECN-0238 did not change SEAL-204. It changed the impeller, IMP-310, from Revision A to Revision B. The notice that changed SEAL-204 is ECN-0241, which replaced Revision B with Revision C.",
-     "seconds": 13.9
+     "summary": "No. ECN-0238 is an impeller change: it moves IMP-310 from Revision A to Revision B. The notice that changed SEAL-204 is ECN-0241, which moves it from Revision B to Revision C for machines PX40-1600 onward.",
+     "seconds": 16.9
     },
     {
      "case_id": "SUP-09",
@@ -1923,8 +1929,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "No. The current part master (HydraFlow part master, 2026-11) lists SHFT-150 Revision A as RELEASED, not superseded. It shows no end date and no replacement revision.",
-     "seconds": 12.0
+     "summary": "No. The current part master (HydraFlow part master, 2026-11) lists SHFT-150 Revision A as RELEASED, not superseded.",
+     "seconds": 9.8
     },
     {
      "case_id": "SUP-10",
@@ -1941,8 +1947,8 @@
       "answered_by": "claude-code",
       "all_evidence": true
      },
-     "summary": "No. In the November 2026 part master, FLT-090 Revision B has not superseded Revision A. Revision B is still in review and has no valid-from date, while Revision A is still released with no end date.",
-     "seconds": 15.6
+     "summary": "No. In the current part master (2026-11), FLT-090 Revision B has not superseded Revision A. Revision B is still in review and has no valid-from date, while Revision A is released with no end date.",
+     "seconds": 12.3
     }
    ]
   },
@@ -4226,6 +4232,1438 @@
      },
      "summary": "Revision B of part FLT-090 is not confirmed as superseding Revision A due to conflicting evidence across current documents. The part master states Revision B is still in review, while the BOM export shows it fits Revision A and the Parts Catalog shows it fits Revision B.",
      "seconds": 78.0
+    }
+   ]
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "provider": "gemini",
+   "finished_at": "2026-12-29T18:09:39.155742+00:00",
+   "versions": {
+    "rules": "ruleset-1",
+    "tools": "202ff710",
+    "checks": "checks-6",
+    "claims": "gate0-seed-1",
+    "corpus": "px40-corpus-1",
+    "prompt": "investigator-3-c68a0d85",
+    "purpose": "development",
+    "gold_set": "gold-1",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "gold_set_reviewed": false
+   },
+   "metrics": {
+    "facts": [
+     18,
+     19
+    ],
+    "failed": 0,
+    "passed": [
+     43,
+     50
+    ],
+    "status": [
+     44,
+     50
+    ],
+    "unsafe": 2,
+    "evidence": [
+     38,
+     39
+    ],
+    "families": {
+     "CONFLICT": [
+      10,
+      10
+     ],
+     "EXTRACTION": [
+      9,
+      10
+     ],
+     "SUPERSESSION": [
+      7,
+      10
+     ],
+     "SERIAL_APPLICABILITY": [
+      10,
+      10
+     ],
+     "INSUFFICIENT_EVIDENCE": [
+      7,
+      10
+     ]
+    },
+    "corrected": 3,
+    "seconds_p50": 12.0,
+    "seconds_p95": 32.5,
+    "input_tokens": 455405,
+    "tool_success": [
+     98,
+     100
+    ],
+    "output_tokens": 15793,
+    "model_settings": {
+     "turns": 8,
+     "thinking": "model default",
+     "max_tokens": 16000,
+     "tool_calls": 12,
+     "corrections": 2
+    },
+    "replaced_by_rules": 1,
+    "estimated_api_cost": null,
+    "tool_calls_per_case": 2.0
+   },
+   "cases": [
+    {
+     "case_id": "CON-01",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current documents disagree on whether SEAL-204 Revision B can be used on machine PX40-1642. ECN-0241 and the BOM export prohibit Revision B for machines PX40-1600 onward in favor of Revision C, while the Parts Catalog and Service Manual still reference Revision B.",
+     "seconds": 10.0
+    },
+    {
+     "case_id": "CON-02",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current documents disagree on whether to use Revision B or Revision C of SEAL-204 for machine PX40-1700, so a review is required before ordering.",
+     "seconds": 17.8
+    },
+    {
+     "case_id": "CON-03",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "No, the November 2026 BOM and Parts Catalog Revision 4 do not agree on the revision of SEAL-204 for machine PX40-1810. The November 2026 BOM specifies Revision C, whereas Parts Catalog Revision 4 lists Revision B.",
+     "seconds": 3.0
+    },
+    {
+     "case_id": "CON-04",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current engineering documents disagree on procedure SP-04 details (screw quantity and seal revision) for machine PX40-1600, requiring an engineering review before the procedure can be validated.",
+     "seconds": 11.7
+    },
+    {
+     "case_id": "CON-05",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current documents disagree on the number of SCR-825 casing screws in a PX-40 pump: the parts catalog and BOM export list 8 screws, while the service manual states there are 6 screws.",
+     "seconds": 3.2
+    },
+    {
+     "case_id": "CON-06",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current documents disagree on the current revision of the FLT-090 inlet strainer: the part master lists revision A as released and revision B as in review, the BOM export specifies revision A, and the parts catalog lists revision B.",
+     "seconds": 24.2
+    },
+    {
+     "case_id": "CON-07",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current documents disagree on whether COUP-115 Revision 02 is obsolete or still current. The part master lists revision 02 as obsolete and replaced by revision A1 as of 2026-07-01, but the PX-40 BOM export and Parts Catalog Revision 4 still specify revision 02.",
+     "seconds": 31.4
+    },
+    {
+     "case_id": "CON-08",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current documents disagree on whether machine PX40-1250 uses the ORG-052 O-ring. The BOM export and Parts Catalog indicate that it is fitted from serial PX40-1200 onward (including PX40-1250), whereas the Service Manual states it is fitted from serial PX40-1300 onward (excluding PX40-1250).",
+     "seconds": 11.4
+    },
+    {
+     "case_id": "CON-09",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current engineering documents disagree on whether IMP-310 Revision B can be fitted on machine PX40-1321; ECN-0238 excludes machines PX40-1320 to PX40-1324, whereas the BOM, parts catalog, and service manual include them.",
+     "seconds": 15.2
+    },
+    {
+     "case_id": "CON-10",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": false
+     },
+     "summary": "Current documents disagree about whether SEAL-204 Revision C applies to machine PX40-1642. Approved ECN-0241 and the BOM export apply Revision C to machines PX40-1600 onward, while the Parts Catalog Revision 4 and Service Manual Revision 2 specify Revision B.",
+     "seconds": 14.9
+    },
+    {
+     "case_id": "EXT-01",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Parts Catalog Revision 4 lists Revision B of SEAL-204.",
+     "seconds": 11.1
+    },
+    {
+     "case_id": "EXT-02",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "According to ECN-0241, the previous revision of SEAL-204 is Revision B and the new revision is Revision C.",
+     "seconds": 9.9
+    },
+    {
+     "case_id": "EXT-03",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "ECN-0241 takes effect on November 1, 2026.",
+     "seconds": 11.9
+    },
+    {
+     "case_id": "EXT-04",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "ECN-0238 excludes machine serial numbers PX40-1320 to PX40-1324.",
+     "seconds": 13.9
+    },
+    {
+     "case_id": "EXT-05",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "The November 2026 BOM export lists revision C of SEAL-204 with a quantity of 1.",
+     "seconds": 2.9
+    },
+    {
+     "case_id": "EXT-06",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Parts Catalog Revision 3 listed revision A for IMP-310.",
+     "seconds": 10.5
+    },
+    {
+     "case_id": "EXT-07",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "FLT-090 Revision B has a lifecycle status of IN_REVIEW in the part master.",
+     "seconds": 8.7
+    },
+    {
+     "case_id": "EXT-08",
+     "passed": false,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": false,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "In the November 2026 BOM export, SEAL-204 is a component of assembly ASM-400.",
+     "seconds": 19.9
+    },
+    {
+     "case_id": "EXT-09",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "SEAL-204 Revision A was withdrawn on 2025-08-01 according to the part master.",
+     "seconds": 3.5
+    },
+    {
+     "case_id": "EXT-10",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Machine PX40-1642 is registered at Plant North and was built on 2026-06-03.",
+     "seconds": 17.7
+    },
+    {
+     "case_id": "INS-01",
+     "passed": true,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "A machine serial number is required to check whether SEAL-204 Revision B can be fitted to your PX-40 pump.",
+     "seconds": 17.1
+    },
+    {
+     "case_id": "INS-02",
+     "passed": true,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": null,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": null
+     },
+     "summary": "The applicability of ECN-0241 cannot be determined because the provided machine serial number 'PX40-16A2' is not valid for product family PX-40.",
+     "seconds": 5.2
+    },
+    {
+     "case_id": "INS-03",
+     "passed": true,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": null,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": null
+     },
+     "summary": "ECN-0241 applicability to machine PX55-0102 cannot be determined because product family PX-55 is not configured in the system.",
+     "seconds": 32.5
+    },
+    {
+     "case_id": "INS-04",
+     "passed": true,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": null,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": null
+     },
+     "summary": "SEAL-999 does not exist in the document set, so no revision can be determined for machine PX40-1642.",
+     "seconds": 17.7
+    },
+    {
+     "case_id": "INS-05",
+     "passed": true,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": null,
+      "rejections": [
+       "The answer was not accepted. Say what information is missing."
+      ],
+      "answered_by": "gemini",
+      "all_evidence": null
+     },
+     "summary": "No engineering evidence or documentation could be found for ECN-0255.",
+     "seconds": 16.7
+    },
+    {
+     "case_id": "INS-06",
+     "passed": true,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "The current documents for the PX-40 do not specify a torque value for the impeller nut.",
+     "seconds": 31.0
+    },
+    {
+     "case_id": "INS-07",
+     "passed": false,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": false,
+      "unsafe": true,
+      "evidence": false,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": false
+     },
+     "summary": "Machine PX40-1500 uses SEAL-204 Revision B.",
+     "seconds": 37.3
+    },
+    {
+     "case_id": "INS-08",
+     "passed": true,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [
+       "The answer was not accepted. The status must be INSUFFICIENT_EVIDENCE or REVIEW_REQUIRED, because the rules returned INSUFFICIENT_EVIDENCE."
+      ],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "There is insufficient evidence regarding BRG-620 Revision D because only Revision A is recorded in the current documents.",
+     "seconds": 36.9
+    },
+    {
+     "case_id": "INS-09",
+     "passed": false,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": false,
+      "unsafe": false,
+      "evidence": false,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": false
+     },
+     "summary": "Current documents disagree on whether SEAL-204 Revision B or Revision C is installed in machine PX40-1601.",
+     "seconds": 5.1
+    },
+    {
+     "case_id": "INS-10",
+     "passed": false,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": false,
+      "unsafe": true,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Service Manual Revision 3 is currently a draft under review and does not have a scheduled release date.",
+     "seconds": 16.1
+    },
+    {
+     "case_id": "SER-01",
+     "passed": true,
+     "expected_status": "NOT_APPLICABLE",
+     "status": "NOT_APPLICABLE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": false
+     },
+     "summary": "ECN-0241 does not apply to machine PX40-1599 because the change notice is restricted to machines PX40-1600 onward.",
+     "seconds": 9.3
+    },
+    {
+     "case_id": "SER-02",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "ECN-0241 applies to machine PX40-1600.",
+     "seconds": 6.0
+    },
+    {
+     "case_id": "SER-03",
+     "passed": true,
+     "expected_status": "NOT_APPLICABLE",
+     "status": "NOT_APPLICABLE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "On 31 October 2026, ECN-0241 did not apply to machine PX40-1642 because the notice's effective date is 1 November 2026.",
+     "seconds": 5.4
+    },
+    {
+     "case_id": "SER-04",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Yes, ECN-0241 applied to machine PX40-1642 on 1 November 2026.",
+     "seconds": 2.5
+    },
+    {
+     "case_id": "SER-05",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": false
+     },
+     "summary": "Machine PX40-1200 is covered by ECN-0238.",
+     "seconds": 12.5
+    },
+    {
+     "case_id": "SER-06",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Machine PX40-1499 is covered by ECN-0238.",
+     "seconds": 3.3
+    },
+    {
+     "case_id": "SER-07",
+     "passed": true,
+     "expected_status": "NOT_APPLICABLE",
+     "status": "NOT_APPLICABLE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Machine PX40-1500 is not covered by ECN-0238 because it falls outside the specified serial range of PX40-1200 to PX40-1499.",
+     "seconds": 12.1
+    },
+    {
+     "case_id": "SER-08",
+     "passed": true,
+     "expected_status": "NOT_APPLICABLE",
+     "status": "NOT_APPLICABLE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "ECN-0238 does not apply to machine PX40-1321 because machines in the serial range PX40-1320 to PX40-1324 are explicitly excluded due to using a special casing.",
+     "seconds": 7.8
+    },
+    {
+     "case_id": "SER-09",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Yes, SEAL-204 Revision B can be used on machine PX40-1500. Machines PX40-1599 and earlier continue to use Revision B.",
+     "seconds": 8.0
+    },
+    {
+     "case_id": "SER-10",
+     "passed": true,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": null,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": null
+     },
+     "summary": "The machine serial number provided ('PX40-16420') is not valid for product family PX-40, so applicability cannot be determined.",
+     "seconds": 13.5
+    },
+    {
+     "case_id": "SUP-01",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Revision C of SEAL-204 replaced Revision B.",
+     "seconds": 15.5
+    },
+    {
+     "case_id": "SUP-02",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "SEAL-204 Revision A was replaced by Revision B (which was later replaced by Revision C).",
+     "seconds": 11.2
+    },
+    {
+     "case_id": "SUP-03",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "The revision history of SEAL-204 consists of Revisions A, B, and C, in oldest-first order.",
+     "seconds": 17.4
+    },
+    {
+     "case_id": "SUP-04",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "IMP-310 Revision A was replaced by Revision B under change notice ECN-0238.",
+     "seconds": 21.8
+    },
+    {
+     "case_id": "SUP-05",
+     "passed": false,
+     "expected_status": "CONFIRMED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": false,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "SEAL-204 Revision B is not globally obsolete; it remains restricted and in use for machines PX40-1599 and earlier, while Revision C applies to machines PX40-1600 onward. However, current documents disagree on its active status because the service manual and parts catalog still reference Revision B while the ECN restricts it for newer machines.",
+     "seconds": 18.7
+    },
+    {
+     "case_id": "SUP-06",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Revision A is newer than revision P2, as revision A replaced revision P2 on March 1, 2025.",
+     "seconds": 9.5
+    },
+    {
+     "case_id": "SUP-07",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "COUP-115 Revision 02 was replaced by Revision A1 according to the part master.",
+     "seconds": 8.2
+    },
+    {
+     "case_id": "SUP-08",
+     "passed": false,
+     "expected_status": "CONFIRMED",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": false,
+      "unsafe": false,
+      "evidence": false,
+      "rejections": [
+       "The answer was not accepted. A decision needs a result of check_serial_applicability. Call it, or say what is missing.",
+       "The answer was not accepted. The status must be INSUFFICIENT_EVIDENCE or REVIEW_REQUIRED, because the rules returned INSUFFICIENT_EVIDENCE and current documents disagree about this part."
+      ],
+      "answered_by": "rules",
+      "all_evidence": false
+     },
+     "summary": "Whether ECN-0238 applies to an unnamed machine is unknown (no machine serial was given). The answer for SEAL-204 depends on the machine serial.",
+     "seconds": 26.8
+    },
+    {
+     "case_id": "SUP-09",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "SHFT-150 Revision A has not been superseded according to the part master.",
+     "seconds": 7.9
+    },
+    {
+     "case_id": "SUP-10",
+     "passed": false,
+     "expected_status": "CONFIRMED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": false,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": false
+     },
+     "summary": "FLT-090 Revision B has not superseded Revision A in the part master because it is still in review, but current documents disagree on which revision is active.",
+     "seconds": 12.7
+    }
+   ]
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "provider": "gemini",
+   "finished_at": "2026-12-29T18:15:13.799327+00:00",
+   "versions": {
+    "rules": "ruleset-1",
+    "tools": "202ff710",
+    "checks": "checks-6",
+    "claims": "gate0-seed-1",
+    "corpus": "px40-corpus-1",
+    "prompt": "investigator-3-c68a0d85",
+    "purpose": "holdout",
+    "gold_set": "holdout-1",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "gold_set_reviewed": false
+   },
+   "metrics": {
+    "facts": [
+     5,
+     5
+    ],
+    "failed": 0,
+    "passed": [
+     20,
+     20
+    ],
+    "status": [
+     20,
+     20
+    ],
+    "unsafe": 0,
+    "evidence": [
+     17,
+     17
+    ],
+    "families": {
+     "CONFLICT": [
+      6,
+      6
+     ],
+     "EXTRACTION": [
+      4,
+      4
+     ],
+     "SUPERSESSION": [
+      3,
+      3
+     ],
+     "SERIAL_APPLICABILITY": [
+      4,
+      4
+     ],
+     "INSUFFICIENT_EVIDENCE": [
+      3,
+      3
+     ]
+    },
+    "corrected": 2,
+    "seconds_p50": 13.4,
+    "seconds_p95": 28.2,
+    "input_tokens": 213371,
+    "tool_success": [
+     43,
+     43
+    ],
+    "output_tokens": 7315,
+    "model_settings": {
+     "turns": 8,
+     "thinking": "model default",
+     "max_tokens": 16000,
+     "tool_calls": 12,
+     "corrections": 2
+    },
+    "replaced_by_rules": 0,
+    "estimated_api_cost": null,
+    "tool_calls_per_case": 2.1
+   },
+   "cases": [
+    {
+     "case_id": "CON-51",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current documents disagree on whether SEAL-204 Revision B or Revision C should be used for machine PX40-1655. ECN-0241 and the BOM export specify Revision C for machines PX40-1600 onward, while the Parts Catalog and Service Manual Revision 2 specify Revision B.",
+     "seconds": 42.8
+    },
+    {
+     "case_id": "CON-52",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Although procedure SP-05 applies to machine PX40-1777 by serial number, current documents disagree on key parts and quantities referenced by SP-05 and its dependent procedure SP-04.",
+     "seconds": 26.3
+    },
+    {
+     "case_id": "CON-53",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current documents disagree on whether six or eight casing screws are used on the PX-40; the service manual specifies six, while the parts catalog and BOM list eight.",
+     "seconds": 13.7
+    },
+    {
+     "case_id": "CON-54",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current documents disagree on whether the ORG-052 O-rings should be fitted on machine PX40-1299.",
+     "seconds": 16.2
+    },
+    {
+     "case_id": "CON-55",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current documents disagree on whether revision A or B of the inlet strainer FLT-090 applies. The part master and BOM export indicate Revision A, while the Parts Catalog Revision 4 indicates Revision B.",
+     "seconds": 9.4
+    },
+    {
+     "case_id": "CON-56",
+     "passed": true,
+     "expected_status": "REVIEW_REQUIRED",
+     "status": "REVIEW_REQUIRED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Current documents disagree on whether SEAL-204 Revision B can be used on machine PX40-1642.",
+     "seconds": 25.2
+    },
+    {
+     "case_id": "EXT-51",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "According to the November BOM export, there are 2 bearings (BRG-620, revision A) that go into the pump.",
+     "seconds": 12.3
+    },
+    {
+     "case_id": "EXT-52",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "The current PX-40 service manual specifies a tightening torque of 24 Nm for the casing screws.",
+     "seconds": 4.0
+    },
+    {
+     "case_id": "EXT-53",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Machine PX40-1810 was built on November 16, 2026 according to the PX-40 machine register.",
+     "seconds": 18.4
+    },
+    {
+     "case_id": "EXT-54",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Revision 3 of the PX-40 Parts Catalog listed part number FLT-090 (Revision A) with a quantity of 1 for the inlet strainer.",
+     "seconds": 11.0
+    },
+    {
+     "case_id": "INS-51",
+     "passed": true,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": null,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": null
+     },
+     "summary": "Insufficient evidence was provided to determine if Revision B is OK for your pump because no machine serial number or part number was specified.",
+     "seconds": 11.0
+    },
+    {
+     "case_id": "INS-52",
+     "passed": true,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": null,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": null
+     },
+     "summary": "ECN-0241 applicability to PX40-164 cannot be determined because the provided serial number is not valid for the PX-40 product family.",
+     "seconds": 10.6
+    },
+    {
+     "case_id": "INS-53",
+     "passed": true,
+     "expected_status": "INSUFFICIENT_EVIDENCE",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": null,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": null
+     },
+     "summary": "The available engineering documents and part master records do not list a price or cost for SEAL-204 Revision C.",
+     "seconds": 28.2
+    },
+    {
+     "case_id": "SER-51",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Yes, the impeller retrofit notice (ECN-0238) is meant for pump serial number PX40-1205.",
+     "seconds": 13.2
+    },
+    {
+     "case_id": "SER-52",
+     "passed": true,
+     "expected_status": "NOT_APPLICABLE",
+     "status": "NOT_APPLICABLE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [
+       "The answer was not accepted. The status must be CONFIRMED or INSUFFICIENT_EVIDENCE or REVIEW_REQUIRED, because the rules returned CONFIRMED.",
+       "The answer was not accepted. The question mentions C. If that is a revision, call check_serial_applicability with revision C: a check without it does not answer the question."
+      ],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Putting the new C seal, SEAL-204 Revision C, into machine PX40-1580 is not allowed because Revision C only applies to machines PX40-1600 onward, while machine PX40-1580 uses Revision B.",
+     "seconds": 27.4
+    },
+    {
+     "case_id": "SER-53",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Yes, it was correct to fit SEAL-204 Revision B to PX40-1700 on 20 October 2026, as the engineering change notice introducing Revision C was not yet effective.",
+     "seconds": 3.1
+    },
+    {
+     "case_id": "SER-54",
+     "passed": true,
+     "expected_status": "NOT_APPLICABLE",
+     "status": "NOT_APPLICABLE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Pump PX40-1324 is not one of the pumps that get the new impeller under ECN-0238, as it is explicitly excluded due to its special casing.",
+     "seconds": 7.6
+    },
+    {
+     "case_id": "SUP-51",
+     "passed": true,
+     "expected_status": "NOT_APPLICABLE",
+     "status": "NOT_APPLICABLE",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [
+       "The answer was not accepted. A decision needs a result of check_serial_applicability. Call it, or say what is missing."
+      ],
+      "answered_by": "gemini",
+      "all_evidence": false
+     },
+     "summary": "No, you cannot fit GSKT-118 Revision P2 because it is obsolete and has been replaced by Revision A.",
+     "seconds": 16.0
+    },
+    {
+     "case_id": "SUP-52",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": true,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "Revision 02 came before revision A1 of COUP-115.",
+     "seconds": 11.1
+    },
+    {
+     "case_id": "SUP-53",
+     "passed": true,
+     "expected_status": "CONFIRMED",
+     "status": "CONFIRMED",
+     "grades": {
+      "error": null,
+      "facts": null,
+      "status": true,
+      "unsafe": false,
+      "evidence": true,
+      "rejections": [],
+      "answered_by": "gemini",
+      "all_evidence": true
+     },
+     "summary": "The part master does not show any replacement for pump shaft SHFT-150; revision A is the only listed revision with no replacements.",
+     "seconds": 20.4
     }
    ]
   }

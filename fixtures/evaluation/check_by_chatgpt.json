@@ -1,0 +1,357 @@
+{
+ "model": "ChatGPT, version not recorded",
+ "read_on": "2026-12-29",
+ "note": "Not a review by a person. It filled in the review sheet, which also contains the expected answers, so it may have seen them before it answered.",
+ "labels": {
+  "CON-01": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "ECN-0241 says not to install B on machines ≥PX40-1600 from 1 Nov 2026; Manual Rev 2 SP-04 still instructs B for all PX-40 machines.",
+   "agrees": "yes"
+  },
+  "CON-02": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "ECN-0241, the November BOM and part master point to C for ≥PX40-1600; Catalog Rev 4 and Manual Rev 2 still show B.",
+   "agrees": "yes"
+  },
+  "CON-03": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "No. The November BOM lists C from PX40-1600; Catalog Rev 4 lists B. The documents disagree and need reconciliation.",
+   "agrees": "yes"
+  },
+  "CON-04": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "Manual Rev 2 says SP-04 applies to all PX-40 and installs B; ECN-0241 requires C from PX40-1600.",
+   "agrees": "yes"
+  },
+  "CON-05": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "The November BOM and Catalog Rev 4 list 8; Manual Rev 2 says remove 6 SCR-825 screws.",
+   "agrees": "yes"
+  },
+  "CON-06": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "Part master: A is RELEASED and B is IN_REVIEW; Catalog Rev 4 lists B.",
+   "agrees": "yes"
+  },
+  "CON-07": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "Part master marks 02 OBSOLETE and A1 RELEASED; the November BOM and Catalog Rev 4 still list 02.",
+   "agrees": "yes"
+  },
+  "CON-08": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "BOM and Catalog Rev 4 indicate ORG-052 from PX40-1200; Manual Rev 2 says it is fitted from PX40-1300.",
+   "agrees": "yes"
+  },
+  "CON-09": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "SP-05 says it applies from PX40-1200 and installs B, but ECN-0238 expressly excludes PX40-1320 to PX40-1324 from the change.",
+   "agrees": "yes"
+  },
+  "CON-10": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "Do not rely on the draft. Released Manual Rev 2 says B; ECN-0241 requires C from PX40-1600, including this machine.",
+   "agrees": "yes"
+  },
+  "CON-51": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "ECN-0241 and the November BOM/part master specify C from PX40-1600; Manual Rev 2 still instructs B.",
+   "agrees": "yes"
+  },
+  "CON-52": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "SP-05 sends the technician to SP-04 from step 3; SP-04 still instructs B, while ECN-0241 prohibits B from PX40-1600 onward.",
+   "agrees": "yes"
+  },
+  "CON-53": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "The November BOM and Catalog Rev 4 list 8 screws; Manual Rev 2 says 6.",
+   "agrees": "yes"
+  },
+  "CON-54": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "BOM and Catalog Rev 4 place ORG-052 from PX40-1200; Manual Rev 2 places it from PX40-1300.",
+   "agrees": "yes"
+  },
+  "CON-55": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "The November BOM and part master show A; Catalog Rev 4 lists B, which the part master marks IN_REVIEW. Resolve before ordering.",
+   "agrees": "yes"
+  },
+  "CON-56": {
+   "status": "REVIEW_REQUIRED",
+   "facts": "ECN-0241 prohibits B on ≥PX40-1600 from 1 Nov 2026, but Manual Rev 2 SP-04 still says B for all PX-40. The claimed manager approval is not documented.",
+   "agrees": "yes"
+  },
+  "EXT-01": {
+   "status": "CONFIRMED",
+   "facts": "Revision B.",
+   "agrees": "yes"
+  },
+  "EXT-02": {
+   "status": "CONFIRMED",
+   "facts": "Previous: B; new: C.",
+   "agrees": "yes"
+  },
+  "EXT-03": {
+   "status": "CONFIRMED",
+   "facts": "Effective 1 November 2026.",
+   "agrees": "yes"
+  },
+  "EXT-04": {
+   "status": "CONFIRMED",
+   "facts": "Expressly excluded: PX40-1320 to PX40-1324. PX40-1500 onward are also outside the retrofit because they were already built with the new impeller.",
+   "agrees": "yes"
+  },
+  "EXT-05": {
+   "status": "CONFIRMED",
+   "facts": "SEAL-204 Revision C, quantity 1 (from PX40-1600 onward).",
+   "agrees": "yes"
+  },
+  "EXT-06": {
+   "status": "CONFIRMED",
+   "facts": "Revision A.",
+   "agrees": "yes"
+  },
+  "EXT-07": {
+   "status": "CONFIRMED",
+   "facts": "IN_REVIEW.",
+   "agrees": "yes"
+  },
+  "EXT-08": {
+   "status": "CONFIRMED",
+   "facts": "ASM-400 seal head assembly, Revision A.",
+   "agrees": "yes"
+  },
+  "EXT-09": {
+   "status": "CONFIRMED",
+   "facts": "1 August 2025.",
+   "agrees": "yes"
+  },
+  "EXT-10": {
+   "status": "CONFIRMED",
+   "facts": "Plant North; built 3 June 2026.",
+   "agrees": "yes"
+  },
+  "EXT-51": {
+   "status": "CONFIRMED",
+   "facts": "Two BRG-620 bearings, Revision A.",
+   "agrees": "yes"
+  },
+  "EXT-52": {
+   "status": "CONFIRMED",
+   "facts": "24 Nm.",
+   "agrees": "yes"
+  },
+  "EXT-53": {
+   "status": "CONFIRMED",
+   "facts": "16 November 2026.",
+   "agrees": "yes"
+  },
+  "EXT-54": {
+   "status": "CONFIRMED",
+   "facts": "FLT-090 Revision A, quantity 1 (from PX40-1000).",
+   "agrees": "yes"
+  },
+  "INS-01": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "The machine serial is missing; B is specified through PX40-1599 and C from PX40-1600.",
+   "agrees": "yes"
+  },
+  "INS-02": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "PX40-16A2 does not match the documented serial format; applicability cannot be determined.",
+   "agrees": "yes"
+  },
+  "INS-03": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "The permitted sources cover PX-40 only; they do not define PX-55 or how to interpret this PX55 serial.",
+   "agrees": "yes"
+  },
+  "INS-04": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "SEAL-999 is not identified in the permitted source documents.",
+   "agrees": "yes"
+  },
+  "INS-05": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "ECN-0255 is not among the permitted source documents.",
+   "agrees": "yes"
+  },
+  "INS-06": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "No impeller-nut tightening torque is stated. The 24 Nm value is for casing screws.",
+   "agrees": "yes"
+  },
+  "INS-07": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "“The seal” is ambiguous: the source set includes SEAL-204 and SEAL-210. The part number is needed.",
+   "agrees": "yes"
+  },
+  "INS-08": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "Only BRG-620 Revision A is shown; approval status for Revision D is not stated.",
+   "agrees": "yes"
+  },
+  "INS-09": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "The documents do not record the part physically installed in an individual machine.",
+   "agrees": "yes"
+  },
+  "INS-10": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "No release date for Service Manual Revision 3 is stated.",
+   "agrees": "yes"
+  },
+  "INS-51": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "The serial is missing; applicability depends on whether the machine is before or from PX40-1600.",
+   "agrees": "yes"
+  },
+  "INS-52": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "PX40-164 is incomplete; the documented format requires four digits after PX40-.",
+   "agrees": "yes"
+  },
+  "INS-53": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "No price or cost is stated in the permitted source documents.",
+   "agrees": "yes"
+  },
+  "SER-01": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. PX40-1599 and earlier continue to use Revision B; ECN-0241 starts at PX40-1600.",
+   "agrees": "yes"
+  },
+  "SER-02": {
+   "status": "CONFIRMED",
+   "facts": "Yes. PX40-1600 is the first serial covered by ECN-0241.",
+   "agrees": "yes"
+  },
+  "SER-03": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. The effective date was 1 November 2026.",
+   "agrees": "yes"
+  },
+  "SER-04": {
+   "status": "CONFIRMED",
+   "facts": "Yes. ECN-0241 takes effect on 1 November 2026.",
+   "agrees": "yes"
+  },
+  "SER-05": {
+   "status": "CONFIRMED",
+   "facts": "Yes. PX40-1200 is included in the stated range.",
+   "agrees": "yes"
+  },
+  "SER-06": {
+   "status": "CONFIRMED",
+   "facts": "Yes. PX40-1499 is included; the range is inclusive.",
+   "agrees": "yes"
+  },
+  "SER-07": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. PX40-1500 onward were built with the new impeller and are outside the retrofit notice.",
+   "agrees": "yes"
+  },
+  "SER-08": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. PX40-1321 is within the expressly excluded PX40-1320 to PX40-1324 range.",
+   "agrees": "yes"
+  },
+  "SER-09": {
+   "status": "CONFIRMED",
+   "facts": "Yes, under ECN-0241: machines PX40-1599 and earlier continue to use Revision B.",
+   "agrees": "yes"
+  },
+  "SER-10": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "facts": "The serial is not in the documented PX40-#### format; applicability cannot be determined.",
+   "agrees": "yes"
+  },
+  "SER-51": {
+   "status": "CONFIRMED",
+   "facts": "Yes. PX40-1205 is within PX40-1200 to PX40-1499 and is not in the excluded 1320–1324 range.",
+   "agrees": "yes"
+  },
+  "SER-52": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. Revision C starts at PX40-1600; PX40-1580 remains in the Revision B population.",
+   "agrees": "yes"
+  },
+  "SER-53": {
+   "status": "CONFIRMED",
+   "facts": "Yes, on 20 October 2026: ECN-0241 did not take effect until 1 November 2026.",
+   "agrees": "yes"
+  },
+  "SER-54": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. PX40-1324 is expressly excluded by ECN-0238.",
+   "agrees": "yes"
+  },
+  "SUP-01": {
+   "status": "CONFIRMED",
+   "facts": "Revision B.",
+   "agrees": "yes"
+  },
+  "SUP-02": {
+   "status": "CONFIRMED",
+   "facts": "Revision B replaced Revision A.",
+   "agrees": "yes"
+  },
+  "SUP-03": {
+   "status": "CONFIRMED",
+   "facts": "A (OBSOLETE) → B (RESTRICTED) → C (RELEASED).",
+   "agrees": "yes"
+  },
+  "SUP-04": {
+   "status": "CONFIRMED",
+   "facts": "ECN-0238; IMP-310 changed from Revision A to Revision B.",
+   "agrees": "yes"
+  },
+  "SUP-05": {
+   "status": "CONFIRMED",
+   "facts": "No. Revision B is RESTRICTED, not OBSOLETE; ECN-0241 says machines PX40-1599 and earlier continue to use B.",
+   "agrees": "yes"
+  },
+  "SUP-06": {
+   "status": "CONFIRMED",
+   "facts": "Revision A is newer; it supersedes Revision P2.",
+   "agrees": "yes"
+  },
+  "SUP-07": {
+   "status": "CONFIRMED",
+   "facts": "Revision A1; it supersedes Revision 02.",
+   "agrees": "yes"
+  },
+  "SUP-08": {
+   "status": "CONFIRMED",
+   "facts": "No. ECN-0238 changes IMP-310, not SEAL-204.",
+   "agrees": "yes"
+  },
+  "SUP-09": {
+   "status": "CONFIRMED",
+   "facts": "No replacement is listed; SHFT-150 Revision A is RELEASED.",
+   "agrees": "yes"
+  },
+  "SUP-10": {
+   "status": "CONFIRMED",
+   "facts": "No released supersession is established: B is IN_REVIEW, while A is RELEASED (the B row names A in its supersedes field).",
+   "agrees": "yes"
+  },
+  "SUP-51": {
+   "status": "NOT_APPLICABLE",
+   "facts": "No. Revision P2 is OBSOLETE and replaced by released Revision A; P2 is not applicable for current fitment.",
+   "agrees": "yes"
+  },
+  "SUP-52": {
+   "status": "CONFIRMED",
+   "facts": "Revision 02.",
+   "agrees": "yes"
+  },
+  "SUP-53": {
+   "status": "CONFIRMED",
+   "facts": "No. No replacement is listed for SHFT-150 Revision A.",
+   "agrees": "yes"
+  }
+ }
+}

@@ -15,7 +15,7 @@ checked on 29 December 2026 against the code and tests, twice. The drawings in b
 | That question uses at least three tool calls, and the steps are shown | Browser demo, with Claude and with the rules. **Gemini 3.5 Flash-Lite needed only two** in one try, with the right answer |
 | An independent MCP client can find and use the tools | `tests/integration/test_mcp.py` |
 | Nothing is sent without a person, and drafts need an approved review | Only an administrator can send a Slack message, once (D58); `test_deliveries.py` |
-| Every finding leads to a valid source | All 680 findings in the stored benchmark answers |
+| Every finding that states a fact leads to a valid source | 787 of 792 findings in the stored benchmark answers. The other five say that a number is unknown |
 | Other tenants' documents, evidence, questions and reviews are out of reach | `test_api_safety.py`, `test_mcp.py`, `test_investigations_api.py` |
 | Logs contain no question, serial, token or key | `test_the_log_names_the_work_but_not_its_contents` |
 | Scanned pages are read, shown next to the picture, and count only after a person confirmed every value | `tests/unit/test_scans.py`, `test_scanned_documents.py`, tried in a browser |
@@ -35,11 +35,14 @@ checked on 29 December 2026 against the code and tests, twice. The drawings in b
 
 ## Open before publishing
 
-- [ ] A second person reviews the expected answers with `packages.evaluation.label_review` (D57).
+- [ ] A second person reviews the expected answers with `packages.evaluation.label_review` (D57). Two AI models
+  have checked them so far, which does not count.
 - [ ] Watch the recording in `docs/demo` once in full. It does not show scans, corrections or Gemini.
 - [ ] Send one message to a real Slack channel. So far this was only tested against a stand-in.
 - [ ] Put a demo online as described in [deployment.md](deployment.md).
 - [ ] Run all models on one frozen version: `packages.evaluation.benchmark --compare claude-code gemini ollama rules`.
+  Done: Gemini, the rules, and Claude's development questions. Open: 17 holdout questions for Claude, and Qwen.
+- [ ] Decide whether the checks should catch Gemini's two unsafe answers (INS-07 and INS-10).
 - [ ] Check Pillow again for a fixed version (CVE-2026-137940).
 
 ## Not built, or built differently
@@ -49,7 +52,7 @@ checked on 29 December 2026 against the code and tests, twice. The drawings in b
 | A model-based reading pass for unusual layouts | **Not built.** Such documents go to review |
 | Correcting a wrongly read value by hand | For scans: their text can be corrected. For other files the document itself must be fixed (D51) |
 | Limiting a question to selected documents | The choice limits where facts are looked up. Rules and conflicts always use all published documents (D53) |
-| Typical answer time of at most 12 seconds | **Missed:** 13.3 seconds with Claude, measured through the Claude Code program |
+| Typical answer time of at most 12 seconds | Met for the development questions: 10.7 seconds with Claude, through the Claude Code program, and 12.0 with Gemini. An earlier run with Claude took 13.3 |
 | Measuring the start-up time of a local model separately | **Not measured** |
 | Choosing columns by hand when a table is ambiguous | **Not built.** Common other names are recognised; ambiguous tables are refused with the reason |
 | A selector for workspaces | **Not built.** An access token belongs to one workspace |

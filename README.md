@@ -35,16 +35,18 @@ More in [docs/architecture.md](docs/architecture.md); the reasons are in [docs/d
 
 | Model | 50 development questions | 20 holdout questions | Unsafe answers | Typical time |
 |---|---|---|---|---|
-| claude-opus-5-6 | 50 of 50 | 20 of 20 | 0 | 13.3 s |
+| claude-opus-5-6 | 48 of 50 | 20 of 20 | 0 | 10.7 s |
+| gemini-3.5-flash-lite | 43 of 50 | 20 of 20 | 2 | 12.0 s |
 | qwen3:4b-instruct | 31 of 50 | 14 of 20 | 1 | 112.0 s |
 | rules-only | 29 of 50 | 8 of 20 | 0 | 0.3 s |
 
-**These runs used different versions, so compare them with care** (checks: claude-opus-5-6 checks-3, qwen3:4b-instruct checks-5, rules-only checks-6). No second person has reviewed the expected answers yet.
+**These runs used different versions, so compare them with care** (checks: claude-opus-5-6 checks-3/checks-6, gemini-3.5-flash-lite checks-6, qwen3:4b-instruct checks-5, rules-only checks-6). No second person has reviewed the expected answers yet.
 
 <!-- end of results -->
 
-The holdout questions were unseen for Claude only: they had already revealed problems with the rules and with Qwen.
-Qwen's one unsafe answer came from a gap in the checks that is now closed. Details, limits and failures:
+Claude's holdout result is from an older version, because its new run could not be finished yet. The holdout questions
+were unseen for Claude only: they had already revealed problems with the rules and with Qwen. Qwen's one unsafe answer
+came from a gap in the checks that is now closed. Gemini's two are still open. Details, limits and failures:
 [docs/evaluation.md](docs/evaluation.md).
 
 ## Start it

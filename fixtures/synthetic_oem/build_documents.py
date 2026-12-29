@@ -320,13 +320,16 @@ def _xlsx(filename: str, sheet: str, title: str, header: list[str], rows: list[l
     raw = io.BytesIO()
     wb.save(raw)
 
-    # openpyxl stamps the current time into the archive; pin it to keep checksums stable.
+    # The archive records the current time and the operating system. Pin both, so that the checksums are the
+    # same everywhere.
     with zipfile.ZipFile(raw) as src, zipfile.ZipFile(OUT / filename, "w", zipfile.ZIP_DEFLATED) as dst:
         for name in src.namelist():
             data = src.read(name)
             if name == "docProps/core.xml":
                 data = re.sub(rb"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", b"2026-01-01T00:00:00Z", data)
-            dst.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)
+            info = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+            info.create_system = 0
+            dst.writestr(info, data, zipfile.ZIP_DEFLATED)
 
 
 def build_spreadsheets() -> None:
